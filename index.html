@@ -1,0 +1,1064 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marushka Johannes</title>
+<meta name="description" content="Marushka Johannes, AI creative director and producer. Fashion and product imagery: on-model shots, colourways and catalog-ready content, generated from a single sample.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marushka Johannes, Visual Strategist &amp; Producer">
+<meta property="og:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalog-ready, without the reshoot.">
+<meta property="og:image" content="media/denim-model.webp">
+<meta property="og:url" content="https://your-domain.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marushka Johannes, AI Creative Director &amp; Producer">
+<meta name="twitter:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalog-ready, without the reshoot.">
+<meta name="twitter:image" content="media/denim-model.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f1efe9'/><circle cx='16' cy='16' r='7.5' fill='none' stroke='%233f7391' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: single centered column; Pantone palette, Cloud Dancer ground, near-ink type, Baltic Sea accent; one clean sans; sticky nav + light interactivity. */
+  :root {
+    --bg:         #f1efe9;   /* Pantone 11-4201 Cloud Dancer */
+    --surface:    #eae7e0;   /* barely-there image frame */
+    --line:       #e0ddd4;   /* hairline */
+    --ink:        #111111;   /* black, headings & primary text */
+    --fg:         #1c1c1a;   /* black, body text */
+    --muted:      #767169;   /* quiet grey, secondary */
+    --accent:     #111111;   /* mono, links & marks are ink */
+    --accent-soft:#111111;   /* mono, fills are ink */
+    --accent-dim: #c9c5bc;   /* faint ink wash */
+    --nav-bg:     rgba(241,239,233,.80);
+    --chip:       rgba(241,239,233,.88);   /* label chips over imagery */
+    --font:      "Be Vietnam Pro", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --font-head: "Neue Montreal", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --maxw: 940px;
+    color-scheme: light;
+  }
+  /* Dark theme, applied when the system prefers dark (unless the visitor forced light),
+     and always when data-theme="dark" is set. Cloud Dancer becomes the type; Baltic Sea stays the accent. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#191715; --surface:#211e1b; --line:#35302a;
+      --ink:#f1efe9; --fg:#d7d2c9; --muted:#9c948a;
+      --accent:#f1efe9; --accent-soft:#f1efe9; --accent-dim:#4a443d;
+      --nav-bg:rgba(25,23,21,.86); --chip:rgba(25,23,21,.82); color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#191715; --surface:#211e1b; --line:#35302a;
+    --ink:#f1efe9; --fg:#d7d2c9; --muted:#9c948a;
+    --accent:#f1efe9; --accent-soft:#f1efe9; --accent-dim:#4a443d;
+    --nav-bg:rgba(25,23,21,.86); --chip:rgba(25,23,21,.82); color-scheme:dark;
+  }
+  html, :root { background: var(--bg); }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 1.125rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  body.locked { overflow: hidden; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--bg); }
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 500; color: var(--ink); text-wrap: balance; margin: 0; letter-spacing: -0.03em; }
+  p { margin: 0; }
+  img { max-width: 100%; }
+  .eyebrow { font-size: 0.8125rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  #main, #work, #approach, #contact { scroll-margin-top: 78px; }
+
+  /* --- Scroll reveal --- */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* --- Scroll progress + sticky nav --- */
+  #progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 3px; width: 0; background: var(--accent); z-index: 40; transition: width .08s linear; }
+  .site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--nav-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 13px; }
+  .site .brand { font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-size: 0.9375rem; text-decoration: none; }
+  .site-right { display: flex; align-items: center; gap: 18px; }
+  .site nav { display: flex; gap: 22px; }
+  .site nav a { font-size: 0.8125rem; color: var(--muted); text-decoration: none; font-weight: 500; transition: color .2s; }
+  .site nav a:hover { color: var(--accent); }
+  .tbtn { background: none; border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: var(--muted); padding: 0; flex: none; transition: color .2s, border-color .2s; }
+  .tbtn:hover { color: var(--accent); border-color: var(--accent); }
+  .tbtn svg { width: 16px; height: 16px; display: block; }
+
+  /* --- Skip to content --- */
+  .skip { position: fixed; left: 12px; top: -64px; z-index: 60; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 0; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: top .2s ease; }
+  .skip:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+  main:focus { outline: none; }
+
+  /* --- Template note --- */
+  .note { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .note .wrap { padding-block: 10px; }
+  .note p { font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+  .note b { color: var(--ink); font-weight: 600; }
+
+  /* --- Hero --- */
+  .hero { padding-block: clamp(56px, 11vw, 116px) clamp(44px, 7vw, 80px); background: radial-gradient(70% 60% at 88% -10%, rgba(134,178,206,.18), transparent 72%); }
+  .hero .name { font-size: 0.8125rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(2.5rem, 8.5vw, 5.25rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 18px 0 0; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: clamp(1.125rem, 2.4vw, 1.4375rem); line-height: 1.5; color: var(--fg); max-width: 32ch; margin-top: 28px; }
+  .hero .avail { display: flex; align-items: center; gap: 10px; margin-top: 34px; color: var(--muted); font-size: 0.9375rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(17,17,17,.10); flex: none; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; border-radius: 0; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: transparent; cursor: pointer; font-family: inherit; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { background: #74a6c6; border-color: #74a6c6; }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* --- Hero portrait + bio --- */
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+  .hero .intro { min-width: 0; }
+  .hero .bio { color: var(--muted); font-size: 0.9375rem; line-height: 1.62; max-width: 44ch; margin-top: 24px; }
+  .hero .bio em { color: var(--muted); }
+  .portrait-col { min-width: 0; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: 0; border: 1px solid var(--line); overflow: hidden; position: relative; background: var(--surface); display: flex; align-items: flex-end; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .portrait .pcap { position: relative; z-index: 1; margin: 14px; font-size: 0.6875rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #fff; background: rgba(28,25,22,.42); padding: 5px 9px; border-radius: 2px; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+  /* --- Section frame --- */
+  section.block { padding-block: clamp(64px, 10vw, 128px); border-top: 1px solid var(--line); }
+  .shead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+  .shead h2 { font-size: clamp(1.5rem, 4vw, 2.125rem); }
+  .shead .count { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .scap { color: var(--muted); max-width: 56ch; margin: -24px 0 36px; }
+
+  /* --- Gallery (selected frames) --- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .gcard { position: relative; aspect-ratio: 4 / 5; border: 1px solid var(--line); border-radius: 0; overflow: hidden; background: var(--surface); }
+  .gcard img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .gcard:hover img { transform: scale(1.04); }
+
+  /* --- Clients strip --- */
+  .clients { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; }
+  .clients .lbl { font-size: 0.6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; width: 100%; margin-bottom: 4px; }
+  .clients .logo { font-size: 1.0625rem; font-weight: 600; color: var(--muted); opacity: .9; letter-spacing: -0.01em; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .stats .stat { background: var(--bg); padding: 26px 22px; }
+  .stats .snum { font-family: var(--font-head); font-size: clamp(1.875rem, 4vw, 2.625rem); font-weight: 500; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+  .stats .slab { margin-top: 10px; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+  @media (max-width: 680px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* --- Work --- */
+  .work { display: flex; flex-direction: column; gap: 56px; }
+  .case { display: grid; grid-template-columns: 1fr 1.05fr; gap: 30px; align-items: center; }
+  .still { aspect-ratio: 4 / 5; border-radius: 0; border: 1px solid var(--line); position: relative; overflow: hidden; min-width: 0; width: 100%; display: flex; align-items: flex-end; padding: 14px; cursor: pointer; font-family: inherit; text-align: left; color: var(--ink); background: var(--surface); transition: transform .25s ease, box-shadow .25s ease; }
+  .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .still.ui { background: #1a1713; }
+  .still.ui img { object-fit: contain; }
+  .still:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(42,39,36,.14); }
+  .still:hover img { transform: scale(1.03); }
+  .still .cap { position: relative; z-index: 1; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--ink); background: var(--chip); padding: 6px 10px; border-radius: 2px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .case .meta { min-width: 0; }
+  .case .mline { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+  .case h3 { font-size: clamp(1.375rem, 3.2vw, 1.875rem); }
+  .case .desc { color: var(--fg); margin-top: 12px; line-height: 1.55; }
+  .outcome { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; }
+  .outcome .fig { font-size: 1.625rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.02em; }
+  .outcome .lab { font-size: 0.8125rem; color: var(--fg); }
+  .case-link { margin-top: 18px; background: none; border: none; padding: 0; font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--accent); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .case-link:hover { gap: 11px; }
+  .case-link .arr { transition: transform .2s ease; }
+  .case-link:hover .arr { transform: translateX(3px); }
+
+  /* --- Before / After --- */
+  .ba { --pos: 50%; position: relative; aspect-ratio: 3 / 4; max-width: 440px; margin-inline: auto; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; user-select: none; touch-action: pan-y; }
+  .ba-layer { position: absolute; inset: 0; }
+  .ba-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .ba-tag { position: absolute; top: 14px; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--ink); background: var(--chip); padding: 5px 9px; border-radius: 2px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .ba-tagL { left: 14px; } .ba-tagR { right: 14px; }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--bg); transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 0 1px rgba(42,39,36,.15); }
+  .ba-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; transform: translate(-50%,-50%); background: var(--bg); border: 1px solid var(--line); border-radius: 50%; box-shadow: 0 4px 12px rgba(42,39,36,.18); }
+  .ba-handle::before { content: ""; position: absolute; top: 50%; left: 50%; width: 16px; height: 9px; transform: translate(-50%,-50%); border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); z-index: 1; }
+  .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; }
+  .vid { margin: 0 auto; max-width: 940px; border: 1px solid var(--line); border-radius: 0; overflow: hidden; background: var(--surface); }
+  .vid video { display: block; width: 100%; height: auto; }
+  .swap { max-width: 440px; margin-inline: auto; }
+  .swap-stage { position: relative; aspect-ratio: 3 / 4; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+  .swap-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .swap-ctrls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .swap-chip { font-family: inherit; font-size: 0.8125rem; letter-spacing: .02em; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s, background .2s, color .2s; }
+  .swap-chip:hover { border-color: var(--muted); }
+  .swap-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .swap-chip .sw { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(120,113,105,.4); flex: none; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+  .trio figure { margin: 0; }
+  .trio img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--line); background: var(--surface); }
+  .trio figcaption { margin-top: 10px; font-size: 0.75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  @media (max-width: 560px) { .trio { gap: 8px; } .trio figcaption { font-size: 0.6875rem; letter-spacing: .08em; } }
+
+  /* --- Testimonials + press --- */
+  .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .quote { border: 1px solid var(--line); border-radius: 4px; padding: 26px 24px; background: var(--bg); min-width: 0; }
+  .quote p { font-size: 1.0625rem; color: var(--ink); line-height: 1.5; }
+  .quote .who { margin-top: 16px; font-size: 0.8125rem; color: var(--muted); }
+  .quote .who b { color: var(--ink); font-weight: 600; }
+  .press { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .press .lbl { font-size: 0.6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .press .item { font-size: 0.8125rem; color: var(--fg); }
+  /* --- Recognition + experience --- */
+  .award { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; border: 1px solid var(--line); background: var(--surface); padding: 24px; }
+  .award-badge { font-family: var(--font-head); font-weight: 600; font-size: 1.3125rem; letter-spacing: -0.02em; color: var(--bg); background: var(--ink); width: 78px; height: 78px; display: grid; place-items: center; text-align: center; line-height: 1; flex: none; }
+  .award-body .mline { font-size: 0.8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 4px; }
+  .award-body h3 { font-size: 1.25rem; }
+  .award-body p.ab { color: var(--muted); font-size: 0.9375rem; margin-top: 8px; line-height: 1.55; }
+  .affil { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .affil .acard { background: var(--bg); padding: 22px; }
+  .affil .acard h4 { font-size: 0.9375rem; }
+  .affil .acard p { color: var(--muted); font-size: 0.8125rem; margin-top: 6px; line-height: 1.5; }
+  .xp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .xp li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 18px; padding: 18px 2px; border-bottom: 1px solid var(--line); }
+  .xp .xrole h4 { font-size: 1.0625rem; display: inline; }
+  .xp .xrole span { color: var(--muted); font-size: 0.9375rem; }
+  .xp .xdate { color: var(--muted); font-size: 0.8125rem; letter-spacing: .04em; white-space: nowrap; }
+  @media (max-width: 680px) { .affil, .award { grid-template-columns: 1fr; } }
+
+  /* --- Approach --- */
+  .approach p.big { font-size: clamp(1.25rem, 3vw, 1.6875rem); line-height: 1.45; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; max-width: 26ch; }
+  .approach p.body { color: var(--fg); margin-top: 22px; max-width: 60ch; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 34px; align-items: center; }
+  .pipeline .step { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); font-weight: 500; }
+  .pipeline .sep { color: var(--accent-dim); font-size: 0.8125rem; }
+  .proc { margin: 36px 0 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
+  .proc img { width: 100%; height: auto; display: block; }
+  .proc figcaption { font-size: 0.8125rem; color: var(--muted); padding: 12px 16px; border-top: 1px solid var(--line); }
+
+  /* --- Focus --- */
+  .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+  .focus-grid .cell { background: var(--bg); padding: 26px 24px; min-width: 0; }
+  .focus-grid .cell h3 { font-size: 1.125rem; }
+  .focus-grid .cell p { color: var(--muted); font-size: 0.9375rem; margin-top: 8px; }
+  .caps { display: grid; gap: 20px; }
+  .caps .grp { display: grid; grid-template-columns: 160px 1fr; gap: 10px 28px; align-items: start; }
+  .caps .glabel { font-size: 0.6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 6px; }
+  .caps .tags2 { display: flex; flex-wrap: wrap; gap: 8px; }
+  .caps .tag2 { font-size: 0.8125rem; color: var(--ink); border: 1px solid var(--line); padding: 7px 12px; background: var(--surface); white-space: nowrap; }
+  @media (max-width: 640px) { .caps .grp { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* --- Contact --- */
+  .contact .lead2 { font-size: clamp(1.625rem, 5vw, 2.75rem); font-weight: 700; color: var(--ink); letter-spacing: -0.025em; max-width: 16ch; }
+  .contact .lead2 em { font-style: normal; color: var(--accent); }
+
+  /* --- Contact form --- */
+  .cform { margin-top: 36px; display: grid; gap: 15px; max-width: 560px; }
+  .cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .cform .row { display: grid; gap: 15px; grid-template-columns: 1fr 1fr; }
+  .cform label { display: grid; gap: 7px; font-size: 0.6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .cform input, .cform textarea { font-family: inherit; font-size: 0.9375rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 2px; padding: 12px 13px; width: 100%; transition: border-color .2s; }
+  .cform textarea { min-height: 128px; resize: vertical; }
+  .cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(134,178,206,.22); }
+  .cform .submit { justify-self: start; }
+  .cform .submit[aria-busy="true"] { opacity: .65; pointer-events: none; }
+  .cform-note { font-size: 0.8125rem; color: var(--muted); min-height: 1.3em; }
+  .cform-note[data-state="ok"] { color: var(--accent); font-weight: 600; }
+  .cform-note[data-state="err"] { color: #b2563f; }
+  .cv-note { margin-top: 18px; color: var(--muted); font-size: 0.9375rem; }
+  .cv-req { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink); padding: 0 0 1px; cursor: pointer; }
+  .connect-label { font-size: 0.8125rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 38px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 34px; }
+  .connect-label + .links { margin-top: 14px; }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+  .mail code { font-family: var(--font); background: var(--surface); border: 1px solid var(--line); padding: 11px 15px; border-radius: 2px; font-size: 0.9375rem; color: var(--ink); user-select: all; }
+  .copy { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 11px 14px; border-radius: 2px; font: inherit; font-size: 0.8125rem; cursor: pointer; transition: color .2s, border-color .2s; }
+  .copy:hover, .copy[data-done="1"] { color: var(--accent); border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+  footer p { font-size: 0.8125rem; color: var(--muted); }
+  footer .now { display: inline-flex; align-items: center; gap: 9px; }
+  footer .now .dot { width: 7px; height: 7px; box-shadow: 0 0 0 3px rgba(134,178,206,.28); }
+
+  /* --- Back to top --- */
+  .totop { position: fixed; z-index: 30; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s, color .2s, border-color .2s; box-shadow: 0 6px 18px rgba(42,39,36,.12); }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop:hover { color: var(--accent); border-color: var(--accent); }
+  .totop svg { width: 18px; height: 18px; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* --- Modal --- */
+  .modal { position: fixed; inset: 0; z-index: 50; background: rgba(28,25,22,.55); overflow: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .modal-card { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; max-width: 760px; width: 100%; margin-inline: auto; margin-block: clamp(20px, 7vh, 72px); overflow: hidden; }
+  .modal-top { position: relative; }
+  .modal-media { aspect-ratio: 4 / 3; background: var(--surface); }
+  .modal-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font-size: 1.125rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .modal-close:hover { color: var(--accent); border-color: var(--accent); }
+  .modal-body { padding: clamp(22px, 4vw, 38px); }
+  .modal-body .mline { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .modal-body h2 { font-size: clamp(1.625rem, 5vw, 2.375rem); margin: 10px 0 0; }
+  .modal-body .ex { font-size: 0.8125rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+  .cs-shots { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .cs-shots button { padding: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; width: 72px; height: 90px; cursor: pointer; background: var(--surface); }
+  .cs-shots button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cs-shots button[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cs-block { margin-top: 26px; }
+  .cs-block h4 { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+  .cs-block p { color: var(--fg); }
+  .cs-block ul { margin: 0; padding-left: 18px; color: var(--fg); }
+  .cs-block ul li { margin-bottom: 5px; }
+  .cs-out { display: flex; align-items: baseline; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .cs-out .fig { font-size: 1.875rem; font-weight: 700; color: var(--accent); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .cs-out .lab { font-size: 0.9375rem; color: var(--fg); }
+  .cs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .cs-tags .tag { font-size: 0.6875rem; letter-spacing: .03em; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 5px 10px; }
+  .cs-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .cs-nav button { background: none; border: none; padding: 0; font: inherit; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.9375rem; display: inline-flex; flex-direction: column; gap: 3px; max-width: 48%; text-align: left; transition: opacity .2s; }
+  .cs-nav button[disabled] { color: var(--muted); opacity: .4; cursor: default; }
+  .cs-nav button:not([disabled]):hover { opacity: .78; }
+  .cs-nav .dir { font-size: 0.6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .cs-nav .nx { text-align: right; align-items: flex-end; }
+
+  @media (max-width: 760px) { .hero .wrap { grid-template-columns: 1fr; gap: 34px; } .portrait-col { max-width: 300px; } }
+  @media (max-width: 700px) {
+    .case { grid-template-columns: 1fr; gap: 18px; }
+    .focus-grid, .quotes { grid-template-columns: 1fr; }
+    .shead { flex-direction: column; gap: 6px; }
+    .scap { margin-top: -10px; }
+  }
+  @media (max-width: 620px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cform .row { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .site nav { gap: 15px; } .site nav a { font-size: 0.8125rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .still:hover, .still:hover img, .gcard:hover img { transform: none; }
+  }
+</style>
+
+<script>
+  /* Set the saved theme before paint so there is no flash. */
+  (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top">Marushka Johannes</a>
+  <div class="site-right">
+    <nav aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="tbtn" id="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false"></button>
+  </div>
+</div></header>
+
+<div class="note"><div class="wrap">
+  <p><b>Preview.</b> Images, figures, recognition and all six case studies are real. One step before publishing: paste a free Web3Forms access key to activate the contact form (your email stays private).</p>
+</div></div>
+
+<main id="main" tabindex="-1">
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="intro">
+    <p class="name">Marushka Johannes</p>
+    <p class="eyebrow">Visual Strategist &amp; Producer · Cape Town</p>
+    <h1>Catalog-ready imagery, <em>generated.</em></h1>
+    <p class="lead">Thirteen years in commercial photography and retouching, now directing catalog production end to end through AI pipelines I build myself. On-model shots, every colourway, e-commerce-ready. One sample in, a full campaign out. No reshoot.</p>
+    <p class="bio">I take messy, high-volume production pipelines and turn them into smooth, reliable ones, directing high-end studio shoots, training retouchers, and engineering custom Photoshop plugins that run generative AI inside the retoucher's own workspace. The result: catalog quality held to brand standard, at scale, without adding headcount.</p>
+    <div class="avail"><span class="dot"></span> Open to senior roles, consulting &amp; select projects · remote-friendly</div>
+    <div class="cta-row">
+      <a class="btn primary" href="#contact">Start a project</a>
+      <a class="btn ghost" href="#work">View work</a>
+    </div>
+  </div>
+  <div class="portrait-col">
+    <div class="portrait">
+      <img src="media/portrait.jpg" alt="Marushka Johannes, portrait" fetchpriority="high">
+      <span class="pcap">Cape Town</span>
+    </div>
+  </div>
+</div></header>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Selected frames</h2></div>
+  <div class="gallery reveal">
+    <div class="gcard"><img src="media/denim-model.webp" alt="Model laughing in an oversized denim jacket and white tank, AI on-model image" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/jeans-model.webp" alt="Model in a white tee and straight dark-wash jeans, AI on-model image" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/jackie-burgundy.webp" alt="Leather hobo bag in burgundy, AI product image" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/blazer-flat.webp" alt="Burgundy double-breasted wool blazer, flat product shot" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/fringe-flat.webp" alt="Burgundy satin one-shoulder fringe dress, flat product shot" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/suit-model.webp" alt="Model in a burgundy double-breasted suit against a plaster wall, AI campaign image" loading="lazy" decoding="async"></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><div class="snum">13 yrs</div><div class="slab">in commercial photography &amp; retouching</div></div>
+    <div class="stat"><div class="snum">~75%</div><div class="slab">faster per-SKU ingestion through tools I built</div></div>
+    <div class="stat"><div class="snum">9</div><div class="slab">diffusion engines, one in-Photoshop pipeline</div></div>
+    <div class="stat"><div class="snum">2</div><div class="slab">custom Photoshop plugins, built end to end</div></div>
+  </div>
+</div></section>
+
+<section class="block" id="work"><div class="wrap">
+  <div class="shead reveal">
+    <h2>Selected work</h2>
+    <span class="count">01, 06</span>
+  </div>
+  <div class="work">
+
+    <article class="case reveal">
+      <button class="still" type="button" data-case="hbc" aria-label="Open the Hollow-Body Compositor case study">
+        <img src="media/lace-ghost.jpg" alt="A sheer black lace midi dress extracted to a clean AI ghost-mannequin" loading="lazy" decoding="async">
+        <span class="cap">Tooling</span>
+      </button>
+      <div class="meta">
+        <p class="mline">Tooling · AI automation</p>
+        <h3>Hollow-Body Compositor</h3>
+        <p class="desc">A native Photoshop UXP plugin I designed and built end to end, it turns on-model shots into clean, standalone ghost-mannequin assets, automating the cut-out, collar rebuild and hollow-body compositing inside the retoucher's own workspace.</p>
+        <div class="outcome"><span class="fig">9</span><span class="lab">diffusion engines, one in-Photoshop pipeline</span></div>
+        <button class="case-link" type="button" data-case="hbc">View case study <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <button class="still ui" type="button" data-case="ingest" aria-label="Open the Multi-Category Ingestion Engine case study">
+        <img src="media/ingest-panel.jpg" alt="The plugin's two batch workflows, vendor (3P) and Studio, running side by side inside Photoshop" loading="lazy" decoding="async">
+        <span class="cap">Tooling</span>
+      </button>
+      <div class="meta">
+        <p class="mline">Tooling · Pipeline automation</p>
+        <h3>Multi-Category Ingestion Engine</h3>
+        <p class="desc">A second Photoshop UXP panel I designed and built, it intakes studio and vendor imagery across five product categories, auto-matches each brand's spec from the folder name, and outputs clean, standardised, non-destructive layers in controlled batches.</p>
+        <div class="outcome"><span class="fig">~75%</span><span class="lab">faster per-SKU ingestion, zero crop variance</span></div>
+        <button class="case-link" type="button" data-case="ingest">View case study <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <button class="still" type="button" data-case="onmodel" aria-label="Open the On-model case study">
+        <img src="media/suit-model.webp" alt="A burgundy double-breasted suit on a model, AI on-model image built from flats" loading="lazy" decoding="async">
+        <span class="cap">On-model generation</span>
+      </button>
+      <div class="meta">
+        <p class="mline">On-model generation · E-commerce</p>
+        <h3>On-model, no model call</h3>
+        <p class="desc">Flat-lay and sample garments turned into on-model campaign and product-page images, one consistent model, light and set, generated from the product shot, with the fit and fabric holding true.</p>
+        <div class="outcome"><span class="fig">0</span><span class="lab">studio days, on-model from the flat-lay alone</span></div>
+        <button class="case-link" type="button" data-case="onmodel">View case study <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <button class="still" type="button" data-case="colourways" aria-label="Open the Colourways case study">
+        <img src="media/jackie-burgundy.webp" alt="Leather hobo bag recoloured to burgundy, AI colourway from one sample" loading="lazy" decoding="async">
+        <span class="cap">Colourways</span>
+      </button>
+      <div class="meta">
+        <p class="mline">Colourways · Recolour</p>
+        <h3>Every colourway from one shot</h3>
+        <p class="desc">One photographed sample recoloured to the full range, fabric, folds and shadows rebuilt so each colour reads as individually shot, while logos, hardware and trims keep their own finish.</p>
+        <div class="outcome"><span class="fig">1</span><span class="lab">sample → every colourway, individually finished</span></div>
+        <button class="case-link" type="button" data-case="colourways">View case study <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <button class="still" type="button" data-case="styling" aria-label="Open the AI styling correction case study">
+        <img src="media/restyle-after.jpg" alt="A suede bowling bag with its handles rebuilt upright and structured, AI styling correction" loading="lazy" decoding="async">
+        <span class="cap">Retouch</span>
+      </button>
+      <div class="meta">
+        <p class="mline">Styling correction · Retouch</p>
+        <h3>Restyled, not re-shot</h3>
+        <p class="desc">A studio capture came in with the handles dropped and shapeless. Instead of a reshoot, I rebuilt them upright and structured with generative inpainting, then auto-tagged the finished asset, ingestion-ready for catalog.</p>
+        <div class="outcome"><span class="fig">0</span><span class="lab">reshoots, the styling fixed in post</span></div>
+        <button class="case-link" type="button" data-case="styling">View case study <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <button class="still" type="button" data-case="capsule" aria-label="Open the Capsule case study">
+        <img src="media/suit-model.webp" alt="Model in a full burgundy double-breasted suit, AI campaign image" loading="lazy" decoding="async">
+        <span class="cap">Campaign</span>
+      </button>
+      <div class="meta">
+        <p class="mline">Campaign · Lookbook</p>
+        <h3>A full look, one pipeline</h3>
+        <p class="desc">Tailoring, eveningwear, denim and accessories, men's and women's, styled into one burgundy-led capsule on a single light and grade, so a season lands as one campaign, not a pile of unrelated product shots.</p>
+        <div class="outcome"><span class="fig">1</span><span class="lab">pipeline → a full, consistent capsule</span></div>
+        <button class="case-link" type="button" data-case="capsule">View case study <span class="arr">→</span></button>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>On-model in, hollow-body out</h2></div>
+  <p class="scap reveal">Drag to compare the on-model capture with the AI ghost-mannequin my Photoshop plugin extracts from it, the model, background and pose stripped away, the collar and hollow body rebuilt into a clean, standalone catalog asset.</p>
+  <div class="ba reveal" id="ba2">
+    <div class="ba-layer ba-after"><img src="media/fringe-ghost.webp" alt="The fringe dress as a clean AI ghost-mannequin, extracted from the on-model shot"></div>
+    <div class="ba-layer ba-before"><img src="media/fringe-onmodel.webp" alt="The original on-model capture of the fringe dress"></div>
+    <span class="ba-tag ba-tagL">On-model</span>
+    <span class="ba-tag ba-tagR">AI ghost-mannequin</span>
+    <div class="ba-handle"></div>
+    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Reveal the on-model capture and the AI ghost-mannequin">
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Watch it recolour, in one pass</h2></div>
+  <p class="scap reveal">A real screen capture from inside Photoshop. My plugin recolours one photographed item into a full set of colourways, matching exact hex codes on the fabric only so logos and trims stay true, then auto-stacks the variations into a layered pack, ready to deliver. One shoot, every colour, no reshoot. No sound.</p>
+  <figure class="vid reveal">
+    <video src="media/hbc-build.mp4" poster="media/hbc-build-poster.jpg" controls muted loop playsinline preload="none" aria-label="Screen recording of the Hollow-Body Compositor plugin building a ghost-mannequin asset in Photoshop"></video>
+  </figure>
+  <p class="scap reveal" style="margin-top:40px;">The same tee, three colourways, side by side. One shoot, every colour.</p>
+  <div class="trio reveal" aria-label="The tee in three colourways">
+    <figure><img src="media/trio-ivory.jpg" alt="Double-sleeve tee in ivory" loading="lazy" decoding="async"><figcaption>Ivory</figcaption></figure>
+    <figure><img src="media/trio-black.jpg" alt="Double-sleeve tee in black" loading="lazy" decoding="async"><figcaption>Black</figcaption></figure>
+    <figure><img src="media/trio-burgundy.jpg" alt="Double-sleeve tee in burgundy" loading="lazy" decoding="async"><figcaption>Burgundy</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Recolour, not re-shoot</h2></div>
+  <p class="scap reveal">One photographed sample, every colourway. Tap a colour to swap it: the fabric, folds and shadows are rebuilt per colour rather than flat-tinted, while hardware and trims keep their own finish.</p>
+  <div class="swap reveal" data-swap>
+    <div class="swap-stage">
+      <img src="media/jackie-ivory.webp" alt="A leather hobo bag in ivory" data-swap-img>
+    </div>
+    <div class="swap-ctrls" role="group" aria-label="Choose a colourway">
+      <button class="swap-chip" type="button" data-src="media/jackie-ivory.webp" data-alt="A leather hobo bag in ivory" aria-pressed="true"><span class="sw" style="background:#e9e2d3" aria-hidden="true"></span>Ivory</button>
+      <button class="swap-chip" type="button" data-src="media/jackie-burgundy.webp" data-alt="The same hobo bag recoloured to burgundy" aria-pressed="false"><span class="sw" style="background:#5e2030" aria-hidden="true"></span>Burgundy</button>
+      <button class="swap-chip" type="button" data-src="media/jackie-black.webp" data-alt="The same hobo bag recoloured to black" aria-pressed="false"><span class="sw" style="background:#1b1b1b" aria-hidden="true"></span>Black</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Restyled, not re-shot</h2></div>
+  <p class="scap reveal">A studio capture came in with the handles dropped and shapeless. Toggle to see them rebuilt upright and structured with generative inpainting, no reshoot.</p>
+  <div class="swap reveal" data-swap>
+    <div class="swap-stage">
+      <img src="media/restyle-before.jpg" alt="The bag as captured, with its handles dropped and collapsed" data-swap-img>
+    </div>
+    <div class="swap-ctrls" role="group" aria-label="Before or after the AI restyle">
+      <button class="swap-chip" type="button" data-src="media/restyle-before.jpg" data-alt="The bag as captured, with its handles dropped and collapsed" aria-pressed="true">Before</button>
+      <button class="swap-chip" type="button" data-src="media/restyle-after.jpg" data-alt="The bag after AI structural restyle, handles rebuilt upright and structured" aria-pressed="false">After</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Recognition</h2></div>
+  <div class="award reveal">
+    <div class="award-badge">GWR™</div>
+    <div class="award-body">
+      <p class="mline">Guinness World Records™ · with Microsoft AI Skills · 2025</p>
+      <h3>Guinness World Records™ Title Holder</h3>
+      <p class="ab">One of 125,151 people who set the Guinness World Records™ title for the most users to take an online, multi-level AI lesson in 24 hours, with Microsoft AI Skills, on 8 April 2025.</p>
+    </div>
+  </div>
+  <div class="affil reveal">
+    <div class="acard">
+      <h4>Women in AI</h4>
+      <p>Community Engagement Lead, Southern Africa executive team</p>
+    </div>
+    <div class="acard">
+      <h4>Google Women Techmakers</h4>
+      <p>Member, women-in-technology community</p>
+    </div>
+    <div class="acard">
+      <h4>University of Oxford, Saïd Business School</h4>
+      <p>AI &amp; digital transformation in government (with UNESCO)</p>
+    </div>
+  </div>
+  <div class="caps reveal" style="margin-top:30px;">
+    <div class="grp">
+      <div class="glabel">Certifications</div>
+      <div class="tags2">
+        <span class="tag2">Generative AI Architect (AWS)</span>
+        <span class="tag2">Generative AI Leader (Google Cloud)</span>
+        <span class="tag2">Full Stack Development (accredited)</span>
+        <span class="tag2">Photoshop CC Advanced + AI (Udemy)</span>
+        <span class="tag2">Gen AI for Project Managers (PMI)</span>
+        <span class="tag2">AI Fundamentals (DataCamp)</span>
+        <span class="tag2">Gen AI &amp; Prompt Engineering (CSA)</span>
+        <span class="tag2">Digital Content &amp; Collaboration (Cisco)</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block approach" id="approach"><div class="wrap">
+  <div class="shead reveal"><h2>Approach</h2></div>
+  <p class="big reveal">A fashion eye, directed through an AI pipeline.</p>
+  <p class="body reveal">I pair studio art direction with generative tools, inpainting, recolour, retouch and automated tagging, so the output looks shot, not generated, and lands ready for catalog. Fit, fabric, colour and shadow hold up at campaign scale. The aim isn't speed for its own sake, but a repeatable pipeline that keeps a brand's look consistent across every product, colourway and channel.</p>
+  <p class="body reveal">And it's built to be handed over. I vet commercial AI models in an isolated sandbox before they touch production, set brand-lock and IP safeguards so synthetic imagery stays compliant, and codify each tool into a plain-English playbook so a whole team can run it, not just me. Craft at the front, governance underneath.</p>
+  <div class="pipeline reveal">
+    <span class="step">Sample</span><span class="sep">/</span>
+    <span class="step">Build</span><span class="sep">/</span>
+    <span class="step">Restyle</span><span class="sep">/</span>
+    <span class="step">Colour</span><span class="sep">/</span>
+    <span class="step">On-model</span><span class="sep">/</span>
+    <span class="step">Tag</span><span class="sep">/</span>
+    <span class="step">Deliver</span>
+  </div>
+  <figure class="proc reveal">
+    <img src="media/process-retouch.webp" alt="A retouching workspace showing a leather bag with an AI recolour layer and true-colour fabric controls" loading="lazy" decoding="async">
+    <figcaption>Inside the pipeline, true-colour fabric and finishing, masked to the garment so logos and trims stay untouched.</figcaption>
+  </figure>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Focus</h2></div>
+  <div class="focus-grid reveal">
+    <div class="cell"><h3>On-model generation</h3><p>Flat-lay and sample garments turned into on-model campaign and PDP images.</p></div>
+    <div class="cell"><h3>Colourways &amp; recolour</h3><p>One sample recoloured to the full range, fabric and shadow rebuilt per colour.</p></div>
+    <div class="cell"><h3>Styling correction</h3><p>Generative inpainting fixes on-set oversights, dropped handles, creases, strap position, with no studio reshoot.</p></div>
+    <div class="cell"><h3>Catalog delivery</h3><p>Catalog-ready assets with automated meta-tagging and taxonomy for e-commerce search.</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Capabilities</h2></div>
+  <div class="caps reveal">
+    <div class="grp">
+      <div class="glabel">Craft</div>
+      <div class="tags2">
+        <span class="tag2">Commercial photography</span>
+        <span class="tag2">Product &amp; e-commerce</span>
+        <span class="tag2">High-end retouching</span>
+        <span class="tag2">Colour correction</span>
+        <span class="tag2">Art direction</span>
+        <span class="tag2">Studio production</span>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="glabel">AI &amp; tooling</div>
+      <div class="tags2">
+        <span class="tag2">Photoshop UXP plugins</span>
+        <span class="tag2">JavaScript / HTML / CSS</span>
+        <span class="tag2">Replicate API</span>
+        <span class="tag2">Google Gemini</span>
+        <span class="tag2">Nano-Banana Pro</span>
+        <span class="tag2">Seedream 5 Pro</span>
+        <span class="tag2">Generative inpainting</span>
+        <span class="tag2">OCR brand-lock</span>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="glabel">Pipeline &amp; ops</div>
+      <div class="tags2">
+        <span class="tag2">Ghost-mannequin automation</span>
+        <span class="tag2">Batch processing</span>
+        <span class="tag2">Workflow design</span>
+        <span class="tag2">Asset ingestion &amp; standardization</span>
+        <span class="tag2">Metadata &amp; taxonomy</span>
+        <span class="tag2">AI governance &amp; IP safeguards</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Experience</h2></div>
+  <ul class="xp reveal">
+    <li><div class="xrole"><h4>AI Creative Producer</h4> <span>· Bash</span></div><span class="xdate">Since 2023</span></li>
+    <li><div class="xrole"><h4>Professional Photographer</h4> <span>· Marushka Bridgens Art &amp; Photography</span></div><span class="xdate">Since 2013</span></li>
+    <li><div class="xrole"><h4>Imaging Specialist</h4> <span>· Hirt &amp; Carter</span></div><span class="xdate">2022 to 2023</span></li>
+    <li><div class="xrole"><h4>Photo Retoucher</h4> <span>· Niche Communications</span></div><span class="xdate">2017 to 2018</span></li>
+  </ul>
+</div></section>
+
+<section class="block contact" id="contact"><div class="wrap">
+  <div class="shead reveal"><h2>Contact</h2></div>
+  <p class="lead2 reveal">Let's make the <em>next shot.</em></p>
+  <p class="cv-note reveal">Need my CV? <button class="cv-req" id="cvreq" type="button">Request it here</button>, and I'll send it over directly.</p>
+
+  <!-- Working contact form via Web3Forms (web3forms.com). Messages land straight in your inbox and your
+       email is NEVER shown on this page. Setup: create a free Access Key (enter your email once, no account),
+       then paste it as the access_key value below. Until a real key is set, the form points visitors to LinkedIn. -->
+  <form class="cform reveal" id="cform" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="c7df6e8f-e08d-4e69-9f43-e916d7c51126">
+    <input type="hidden" name="subject" value="New enquiry from marushkajohannes portfolio">
+    <input type="hidden" name="from_name" value="Portfolio contact form">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row">
+      <label>Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+    </div>
+    <label>Project
+      <input type="text" name="project" placeholder="On-model, colourways, campaign…">
+    </label>
+    <label>Message
+      <textarea name="message" required placeholder="Tell me about the collection, volumes and timeline."></textarea>
+    </label>
+    <button class="btn primary submit" type="submit">Send message</button>
+    <p class="cform-note" id="cform-note" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="connect-label reveal">Prefer a DM? Find me on</p>
+  <div class="links reveal">
+    <a class="btn ghost" href="https://www.linkedin.com/in/marushka-johannes-714796b9/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://instagram.com/marushkajohannes" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Marushka Johannes, Visual Strategist &amp; Producer</p>
+  <p class="now"><span class="dot" aria-hidden="true"></span> Currently in Cape Town, South Africa · available worldwide</p>
+  <p>© 2026</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-media" id="modal-media"></div>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close case study">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---- theme toggle (light / dark) ---- */
+    var root = document.documentElement, tbtn = document.getElementById('theme');
+    var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    function effectiveTheme() {
+      var set = root.getAttribute('data-theme'); if (set) return set;
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    function paintToggle(t) {
+      if (!tbtn) return;
+      tbtn.innerHTML = t === 'dark' ? sun : moon;
+      tbtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      tbtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    if (tbtn) {
+      paintToggle(effectiveTheme());
+      tbtn.addEventListener('click', function () {
+        var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        paintToggle(next);
+      });
+    }
+
+    /* ---- copy email ---- */
+    var btn = document.getElementById('copy'), email = document.getElementById('email');
+    if (btn && email) {
+      btn.addEventListener('click', function () {
+        var text = email.textContent.trim();
+        function done() { btn.textContent = 'Copied'; btn.setAttribute('data-done', '1'); setTimeout(function () { btn.textContent = 'Copy'; btn.removeAttribute('data-done'); }, 1800); }
+        function fallback() { try { var r = document.createRange(); r.selectNodeContents(email); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(); } catch (e) {} }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(fallback); } else { fallback(); }
+      });
+    }
+
+    /* ---- scroll reveal ---- */
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      reveals.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ---- scroll progress + back to top ---- */
+    var progress = document.getElementById('progress'), toTop = document.getElementById('totop'), ticking = false;
+    function onScroll() {
+      var st = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.width = (h > 0 ? (st / h) * 100 : 0) + '%';
+      if (toTop) toTop.classList.toggle('show', st > 420);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+    if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+    /* ---- before / after slider ---- */
+    Array.prototype.slice.call(document.querySelectorAll('.ba')).forEach(function (ba) {
+      var range = ba.querySelector('.ba-range'); if (!range) return;
+      function set(v) { ba.style.setProperty('--pos', v + '%'); }
+      range.addEventListener('input', function () { set(range.value); });
+      set(range.value);
+    });
+
+    /* ---- image swappers (colourway + before/after toggle) ---- */
+    Array.prototype.slice.call(document.querySelectorAll('[data-swap]')).forEach(function (grp) {
+      var img = grp.querySelector('[data-swap-img]');
+      var chips = Array.prototype.slice.call(grp.querySelectorAll('.swap-chip'));
+      chips.forEach(function (c) { var pre = new Image(); pre.src = c.getAttribute('data-src'); }); // preload, no flash
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (!img) return;
+          var src = chip.getAttribute('data-src'), alt = chip.getAttribute('data-alt') || '';
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+          if (src === img.getAttribute('src')) return;
+          if (reduce) { img.src = src; img.alt = alt; return; }
+          // crossfade: a copy of the current image fades out, revealing the new one beneath
+          var over = img.cloneNode(false);
+          over.removeAttribute('data-swap-img');
+          over.style.transition = 'opacity .32s ease';
+          over.style.opacity = '1';
+          img.parentNode.appendChild(over);
+          img.src = src; img.alt = alt;
+          requestAnimationFrame(function () { requestAnimationFrame(function () { over.style.opacity = '0'; }); });
+          setTimeout(function () { if (over.parentNode) over.parentNode.removeChild(over); }, 380);
+        });
+      });
+    });
+
+    /* ---- CV request: pre-fills the enquiry form and moves focus to it ---- */
+    var cvBtn = document.getElementById('cvreq');
+    if (cvBtn) {
+      cvBtn.addEventListener('click', function () {
+        var f = document.getElementById('cform');
+        if (!f) return;
+        if (f.elements['project']) f.elements['project'].value = 'CV request';
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () { if (f.elements['name']) f.elements['name'].focus(); }, 500);
+      });
+    }
+
+    /* ---- contact form ---- */
+    var cform = document.getElementById('cform'), note = document.getElementById('cform-note');
+    if (cform) {
+      var submitBtn = cform.querySelector('.submit');
+      var keyEl = cform.elements['access_key'];
+      var configured = keyEl && keyEl.value && keyEl.value.indexOf('YOUR-') === -1;
+      cform.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // No real Web3Forms key set yet → point visitors to LinkedIn instead of failing.
+        if (!configured) {
+          if (note) { note.textContent = 'The contact form isn’t live yet. Please reach me on LinkedIn for now.'; note.setAttribute('data-state', 'ok'); }
+          return;
+        }
+        if (!window.fetch) { cform.submit(); return; }
+        if (submitBtn) submitBtn.setAttribute('aria-busy', 'true');
+        if (note) { note.textContent = 'Sending…'; note.removeAttribute('data-state'); }
+        fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { 'Accept': 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+          .then(function (data) {
+            if (submitBtn) submitBtn.removeAttribute('aria-busy');
+            if (data && data.success) { cform.reset(); if (note) { note.textContent = 'Thanks, your message is on its way. I’ll be in touch soon.'; note.setAttribute('data-state', 'ok'); } }
+            else { if (note) { note.textContent = 'Something went wrong. Please message me on LinkedIn instead.'; note.setAttribute('data-state', 'err'); } }
+          })
+          .catch(function () {
+            if (submitBtn) submitBtn.removeAttribute('aria-busy');
+            if (note) { note.textContent = 'Something went wrong. Please message me on LinkedIn instead.'; note.setAttribute('data-state', 'err'); }
+          });
+      });
+    }
+
+    /* ---- case studies (images are real work; write-ups and figures are examples to edit) ---- */
+    var cases = {
+      onmodel: {
+        meta: 'On-model generation · E-commerce', title: 'On-model, no model call',
+        cover: 'media/suit-model.webp', coverAlt: 'A burgundy double-breasted suit on a model, AI on-model image built from flat product shots',
+        shots: [
+          { src: 'media/suit-blazer-flat.webp',  alt: 'Burgundy double-breasted blazer, flat product shot, one of the inputs' },
+          { src: 'media/suit-trousers-flat.webp', alt: 'Matching burgundy pleated trousers, flat product shot, the second input' },
+          { src: 'media/suit-model.webp',        alt: 'The two flats styled together on a model, AI on-model image, no studio day' },
+          { src: 'media/denim-flat.webp',        alt: 'Oversized mid-blue denim jacket, flat product shot' },
+          { src: 'media/denim-model.webp',       alt: 'The denim jacket on a model, AI on-model image' },
+          { src: 'media/tee-ivory.webp',         alt: 'An ivory double-sleeve tee, flat product shot, one of the inputs' },
+          { src: 'media/jeans-flat.webp',        alt: 'Straight dark-wash jeans, flat product shot, the second input' },
+          { src: 'media/jeans-model.webp',       alt: 'The tee and jeans styled together on a model, AI on-model image, no studio day' }
+        ],
+        tags: ['Flat-lay to on-model', 'Womenswear & menswear', 'Consistent model', 'True fit & fabric'],
+        brief: 'Flat-lay and sample garments, womenswear and menswear alike, turned into on-model campaign and product-page images. One consistent model, light and set, generated from the product shot: here a blazer and trousers shot flat, then styled together into a single on-model look.',
+        role: 'Creative direction and AI production, model and styling direction, generation, retouch and grade.',
+        approach: ['Locked a consistent model, set and grade', 'Generated on-model shots from each flat-lay, tops, denim and full tailoring', 'Kept fit, drape and fabric true to the sample', 'Finished and graded for PDP and campaign use'],
+        fig: '0', lab: 'studio days, on-model from the flat-lay alone',
+        credits: 'Direction & production: Marushka Johannes', real: true
+      },
+      colourways: {
+        meta: 'Colourways · Recolour', title: 'Every colourway from one shot',
+        cover: 'media/jackie-burgundy.webp', coverAlt: 'Leather hobo bag in burgundy, AI colourway from one sample',
+        shots: [
+          { src: 'media/jackie-ivory.webp',  alt: 'Leather hobo bag in ivory, original sample' },
+          { src: 'media/jackie-black.webp',  alt: 'The same hobo bag recoloured to black, AI colourway' },
+          { src: 'media/jackie-burgundy.webp', alt: 'The same hobo bag recoloured to burgundy, AI colourway' },
+          { src: 'media/tee-ivory.webp',  alt: 'Double-sleeve t-shirt in ivory, AI colourway' },
+          { src: 'media/tee-black.webp',  alt: 'The same t-shirt in black, AI colourway' },
+          { src: 'media/tee-burgundy.webp', alt: 'The same t-shirt in burgundy, AI colourway' }
+        ],
+        tags: ['Recolour', 'Fabric rebuild', 'Trims preserved', 'No reshoot'],
+        brief: 'One photographed sample recoloured to the full range, fabric, folds and shadows rebuilt per colour so each reads as individually shot, while logos, hardware and trims keep their own finish. Every extra colourway comes off that one shot, so a range ships without the extra samples, studio time or reshoots.',
+        role: 'AI production and retouch, colour build, fabric finishing and quality control.',
+        approach: ['Shot or sourced one clean sample', 'Rebuilt the fabric per colour, not a flat tint', 'Preserved logos, hardware and trims', 'Delivered a matched set across colourways, ready for PDP'],
+        fig: '1', lab: 'sample → every colourway, no extra reshoots',
+        credits: 'Production: Marushka Johannes', real: true
+      },
+      capsule: {
+        meta: 'Campaign · Lookbook', title: 'A full look, one pipeline',
+        cover: 'media/suit-model.webp', coverAlt: 'Model in a full burgundy double-breasted suit, AI campaign image',
+        shots: [
+          { src: 'media/suit-model.webp',  alt: 'The burgundy double-breasted suit on a model, AI campaign image' },
+          { src: 'media/fringe-model.webp', alt: 'A burgundy fringe eveningwear look on a model, AI campaign image' },
+          { src: 'media/denim-model.webp', alt: 'A relaxed denim look on a model, AI campaign image' },
+          { src: 'media/jeans-model.webp', alt: 'A tee-and-jeans look on a model, AI campaign image' },
+          { src: 'media/jackie-burgundy.webp', alt: 'A burgundy leather hobo bag, the accessory in the capsule' },
+          { src: 'media/suit-blazer-flat.webp', alt: 'Burgundy double-breasted blazer, flat product shot, detail from the capsule' }
+        ],
+        tags: ['Capsule', "Men's & women's", 'Consistent grade', 'Tailoring to accessories'],
+        brief: 'A burgundy-led capsule built from one pipeline, tailoring, eveningwear, denim and accessories, men’s and women’s, carried on one light and one colour grade. The point: a season reads as a single campaign rather than a pile of unrelated product shots, across every category.',
+        role: 'Creative direction, styling, art direction, generation and grade across the capsule.',
+        approach: ['Set one light and colour grade for the whole capsule', 'Built womenswear and menswear tailoring to the same story', 'Carried the palette through eveningwear, denim and accessories', 'Delivered matched campaign and e-commerce crops'],
+        fig: '1', lab: 'pipeline → a full capsule, women’s and men’s',
+        credits: 'Creative direction: Marushka Johannes', real: true
+      },
+      hbc: {
+        meta: 'Tooling · AI automation', title: 'Hollow-Body Compositor',
+        cover: 'media/lace-ghost.jpg', coverAlt: 'A sheer black lace midi dress extracted to a clean AI ghost-mannequin, the lace transparency and scalloped hem kept intact',
+        shots: [
+          { src: 'media/lace-onmodel.jpg',     alt: 'On-model capture, the live-model shot the pipeline starts from' },
+          { src: 'media/lace-ghost.jpg',       alt: 'The lace dress extracted to a clean AI ghost-mannequin, the sheer lace and scalloped hem kept intact' },
+          { src: 'media/sheer-onmodel.jpg',    alt: 'A second garment on a model, a sheer one-shoulder chiffon top' },
+          { src: 'media/sheer-ghost.jpg',      alt: 'The same chiffon top extracted to a clean ghost-mannequin, its transparency preserved' },
+          { src: 'media/fringe2-onmodel.jpg',  alt: 'A third garment on a model, a burgundy satin fringe dress' },
+          { src: 'media/fringe2-ghost.jpg',    alt: 'The fringe dress extracted to a standalone product shot, every strand of fringe preserved' },
+          { src: 'media/mesh-onmodel.jpg',       alt: 'A fourth garment on a model, a burgundy burnout-mesh mini dress' },
+          { src: 'media/mesh-ghost.jpg',         alt: 'The burnout-mesh dress extracted to a clean ghost-mannequin, the floral devoré pattern and sheer mesh kept intact' }
+        ],
+        tags: ['Photoshop UXP', 'Replicate + Gemini', 'Layered PSD', 'Batch pipeline', 'OCR brand-lock'],
+        brief: 'E-commerce needs clean, standalone ghost-mannequin assets, but garments get shot on live models for studio speed. Cutting out talent, rebuilding collars and retouching the internal hollow was the post-production bottleneck, so I built a native Photoshop plugin to automate the whole extraction-and-reconstruction pipeline inside the retoucher’s workspace.',
+        role: 'Design and engineering, I identified the operational gap and built the plugin end to end.',
+        approach: ['Native Photoshop UXP plugin (JavaScript / CSS / HTML), Replicate and Google Gemini called in-app, no round-tripping between tools', 'Nine diffusion engines orchestrated, incl. Gemini 3 Pro Image (Nano-Banana Pro) and ByteDance Seedream 5 Pro, via affirmative prompt frameworks that isolate the garment and synthesise a natural hollow body', 'Non-destructive layered PSD assembled automatically: original source, auto-masked AI render, optional neck-comp layer, swappable studio backdrop and a dynamically scaled contact shadow', 'Gemini OCR reads real logo copy, typography and apparel text and locks the exact strings into the prompt, stopping diffusion hallucination and protecting brand integrity', 'A guided Build → Retouch → Colour → Deliver panel with ghost-mannequin, flat-lay and hanging output modes, rendering engines side by side so the retoucher picks the best before cleaning the background', 'Folder-level batch queue with budget caps and CSV generation logs for production at scale'],
+        fig: '9', lab: 'diffusion engines, one in-Photoshop pipeline',
+        credits: 'Design & engineering: Marushka Johannes', real: true
+      },
+      ingest: {
+        meta: 'Tooling · Pipeline automation', title: 'Multi-Category Ingestion Engine',
+        cover: 'media/ingest-panel.jpg', coverAlt: 'The plugin running two batch workflows side by side inside Photoshop, vendor (3P) and Studio, matched to one brand on a 53-image set',
+        shots: [
+          { src: 'media/ingest-panel.jpg', alt: 'The plugin running two batch workflows side by side inside Photoshop, vendor (3P) and Studio, matched to one brand on a 53-image set' }
+        ],
+        tags: ['Photoshop UXP', 'Brand auto-match', 'Batch processing', '5 category presets', 'Non-destructive'],
+        brief: 'E-commerce post-production runs on two asset streams: high-resolution internal studio shoots and third-party vendor imagery that arrives in mismatched crops, aspect ratios and white balances. Standardising both by hand was a cross-team bottleneck, so I designed and built a Photoshop UXP panel to intake, cut out, align and output high-volume assets at scale.',
+        role: 'Design and engineering, I designed and built the automation panel end to end.',
+        approach: ['Dedicated presets for five product categories, Apparel, Footwear, Accessories, Home and Tech, so crop, canvas and margin rules stay unified across internal shoots and vendor files', 'Automated string-matching scans the source folders and resolves a brand to its spec with no manual input (e.g. a sneaker brand’s name → that brand’s margins)', 'Non-destructive assembly, automated background removal and subject centering, output as separate Product, Contact Shadow and Solid Background layers to protect retouching flexibility', 'Controlled batches (~10 images at a time) with Pause, Resume and one-click Merge, Save & Close All routines that flush memory and write structured exports to /completed', 'Cut per-SKU ingestion turnaround by ~75%, eliminated cross-departmental crop variance, and freed retouchers for high-fidelity creative work instead of manual prep'],
+        fig: '~75%', lab: 'faster per-SKU ingestion, zero crop variance',
+        credits: 'Design & engineering: Marushka Johannes', real: true
+      },
+      styling: {
+        meta: 'Styling correction · Retouch', title: 'Restyled, not re-shot',
+        cover: 'media/restyle-after.jpg', coverAlt: 'A suede bowling bag with its handles rebuilt upright and structured, AI styling correction',
+        shots: [
+          { src: 'media/restyle-before.jpg', alt: 'Original capture, the bag came in with its handles dropped and collapsed, off-brief against the guidelines' },
+          { src: 'media/restyle-after.jpg', alt: 'AI structural restyle, the handles rebuilt upright and structured with generative inpainting, no reshoot' }
+        ],
+        tags: ['Generative inpainting', 'Structural restyle', 'No reshoot', 'Auto meta-tagging', 'Catalog-ready'],
+        brief: 'A raw studio capture came in with the handles dropped and shapeless, off-brief against the creative guidelines. Rather than booking a reshoot, I rebuilt the handles upright and structured with generative inpainting, then paired the finished asset with automated descriptive metadata and taxonomy tags, ingestion-ready for e-commerce search and cataloguing.',
+        role: 'AI production and retouch, structural restyle and catalog finishing.',
+        approach: ['Diagnosed an on-set styling oversight, dropped, shapeless handles, against the creative guidelines', 'Reconstructed upright, structured handles with generative inpainting, matching the original leather, stitching and hardware', 'Held the rest of the capture untouched, colour, suede texture and branding intact', 'Paired the finished asset with automated descriptive metadata and taxonomy tags for e-commerce search', 'Delivered a catalog-ready image with no studio reshoot cost'],
+        fig: '0', lab: 'reshoots, the styling fixed in post',
+        credits: 'Retouch & production: Marushka Johannes', real: true
+      }
+    };
+    var order = ['hbc', 'ingest', 'onmodel', 'colourways', 'styling', 'capsule'];
+
+    var modal = document.getElementById('modal'), media = document.getElementById('modal-media'), body = document.getElementById('modal-body'), closeBtn = document.getElementById('modal-close'), lastFocus = null, currentId = null;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+    function setMedia(src, alt) { media.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '">'; }
+    function render(id) {
+      var c = cases[id]; if (!c) return false;
+      setMedia(c.cover, c.coverAlt);
+      var steps = c.approach.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      var tags = (c.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+      var shots = (c.shots || []).map(function (s, idx) {
+        return '<button type="button" data-shot="' + esc(s.src) + '" data-alt="' + esc(s.alt) + '"' +
+               (idx === 0 ? ' aria-current="true"' : '') + ' aria-label="Show ' + esc(s.alt) + '">' +
+               '<img src="' + esc(s.src) + '" alt="" loading="lazy"></button>';
+      }).join('');
+      var i = order.indexOf(id);
+      var prev = i > 0 ? cases[order[i - 1]] : null, prevId = i > 0 ? order[i - 1] : '';
+      var next = i < order.length - 1 ? cases[order[i + 1]] : null, nextId = i < order.length - 1 ? order[i + 1] : '';
+      var navHtml =
+        '<div class="cs-nav">' +
+          '<button type="button" class="pv" data-go="' + esc(prevId) + '"' + (prev ? '' : ' disabled') + '>' +
+            '<span class="dir">← Previous</span><span>' + (prev ? esc(prev.title) : ', ') + '</span></button>' +
+          '<button type="button" class="nx" data-go="' + esc(nextId) + '"' + (next ? '' : ' disabled') + '>' +
+            '<span class="dir">Next →</span><span>' + (next ? esc(next.title) : ', ') + '</span></button>' +
+        '</div>';
+      body.innerHTML =
+        '<p class="mline">' + esc(c.meta) + '</p>' +
+        '<h2 id="modal-title">' + esc(c.title) + '</h2>' +
+        (c.real ? '' : '<p class="ex">The images are real work. The write-up and figures are examples you can edit.</p>') +
+        (shots ? '<div class="cs-shots">' + shots + '</div>' : '') +
+        (tags ? '<div class="cs-tags">' + tags + '</div>' : '') +
+        '<div class="cs-block"><h4>Brief</h4><p>' + esc(c.brief) + '</p></div>' +
+        '<div class="cs-block"><h4>Role</h4><p>' + esc(c.role) + '</p></div>' +
+        '<div class="cs-block"><h4>Approach</h4><ul>' + steps + '</ul></div>' +
+        '<div class="cs-out"><span class="fig">' + esc(c.fig) + '</span><span class="lab">' + esc(c.lab) + '</span></div>' +
+        '<div class="cs-block"><h4>Credits</h4><p>' + esc(c.credits) + '</p></div>' +
+        navHtml;
+      return true;
+    }
+    body.addEventListener('click', function (e) {
+      var go = e.target.closest ? e.target.closest('[data-go]') : null;
+      if (go && !go.disabled) { var id = go.getAttribute('data-go'); if (cases[id]) { openCase(id); return; } }
+      var shot = e.target.closest ? e.target.closest('[data-shot]') : null;
+      if (shot) {
+        setMedia(shot.getAttribute('data-shot'), shot.getAttribute('data-alt') || '');
+        var sibs = body.querySelectorAll('.cs-shots button');
+        for (var k = 0; k < sibs.length; k++) { sibs[k].removeAttribute('aria-current'); }
+        shot.setAttribute('aria-current', 'true');
+      }
+    });
+    function openCase(id) {
+      if (!render(id)) return;
+      currentId = id;
+      if (modal.hidden) lastFocus = document.activeElement;
+      modal.hidden = false; document.body.classList.add('locked'); closeBtn.focus();
+      if (location.hash.replace('#', '') !== id) { try { history.pushState(null, '', '#' + id); } catch (e) { location.hash = id; } }
+    }
+    function closeCase() {
+      if (modal.hidden) return;
+      modal.hidden = true; document.body.classList.remove('locked');
+      if (location.hash && cases[location.hash.replace('#', '')]) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll('[data-case]').forEach(function (el) { el.addEventListener('click', function () { openCase(el.getAttribute('data-case')); }); });
+    closeBtn.addEventListener('click', closeCase);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeCase(); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeCase(); return; }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var i = order.indexOf(currentId); if (i === -1) return;
+        var j = e.key === 'ArrowRight' ? i + 1 : i - 1;
+        if (j >= 0 && j < order.length) { e.preventDefault(); openCase(order[j]); }
+        return;
+      }
+      if (e.key === 'Tab') {
+        var f = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'); if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.replace('#', '');
+      if (cases[id]) { if (modal.hidden) openCase(id); } else { closeCase(); }
+    });
+    (function () { var id = location.hash.replace('#', ''); if (cases[id]) openCase(id); })();
+  })();
+</script>
