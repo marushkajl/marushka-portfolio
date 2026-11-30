@@ -420,7 +420,7 @@
 
     <article class="case reveal">
       <button class="still ui" type="button" data-case="ingest" aria-label="Open the Multi-Category Ingestion Engine case study">
-        <img src="media/ingest-panel.jpg" alt="The plugin's two batch workflows, vendor (3P) and Studio, running side by side inside Photoshop" loading="lazy" decoding="async">
+        <img src="media/ingest-panel.jpg" alt="The plugin's two batch workflows, supplier and studio, running side by side inside Photoshop" loading="lazy" decoding="async">
         <span class="cap">Tooling</span>
       </button>
       <div class="meta">
@@ -883,9 +883,9 @@
           { src: 'media/jeans-model.webp',       alt: 'The tee and jeans styled together on a model, AI on-model image, no studio day' }
         ],
         tags: ['Flat-lay to on-model', 'Womenswear & menswear', 'Consistent model', 'True fit & fabric'],
-        brief: 'Flat-lay and sample garments, womenswear and menswear alike, turned into on-model campaign and product-page images. One consistent model, light and set, generated from the product shot: here a blazer and trousers shot flat, then styled together into a single on-model look.',
+        brief: 'Flat-lay and sample garments, womenswear and menswear, turned into on-model campaign and product-page images. One consistent model, light and set, generated from the product shot: a blazer and trousers shot flat, then styled into a single on-model look.',
         role: 'Creative direction and AI production, model and styling direction, generation, retouch and grade.',
-        approach: ['Locked a consistent model, set and grade', 'Generated on-model shots from each flat-lay, tops, denim and full tailoring', 'Kept fit, drape and fabric true to the sample', 'Finished and graded for PDP and campaign use'],
+        approach: ['Locked one consistent model, set and grade across the range', 'Generated on-model shots from flat-lays across tops, denim and tailoring', 'Kept fit, drape and fabric true to the original sample', 'Finished and graded for product-page and campaign use'],
         fig: '0', lab: 'studio days, on-model from the flat-lay alone',
         credits: 'Direction & production: Marushka Johannes', real: true
       },
@@ -901,9 +901,9 @@
           { src: 'media/tee-burgundy.webp', alt: 'The same t-shirt in burgundy, AI colourway' }
         ],
         tags: ['Recolour', 'Fabric rebuild', 'Trims preserved', 'No reshoot'],
-        brief: 'One photographed sample recoloured to the full range, fabric, folds and shadows rebuilt per colour so each reads as individually shot, while logos, hardware and trims keep their own finish. Every extra colourway comes off that one shot, so a range ships without the extra samples, studio time or reshoots.',
+        brief: 'One photographed sample, recoloured across the full range. Fabric, folds and shadows are rebuilt for each colour so every variant reads as individually shot, while logos, hardware and trims keep their own finish. Each extra colourway comes from that one shot, with no additional sample or studio day.',
         role: 'AI production and retouch, colour build, fabric finishing and quality control.',
-        approach: ['Shot or sourced one clean sample', 'Rebuilt the fabric per colour, not a flat tint', 'Preserved logos, hardware and trims', 'Delivered a matched set across colourways, ready for PDP'],
+        approach: ['Started from one clean sample', 'Rebuilt the fabric per colour rather than applying a flat tint', 'Preserved logos, hardware and trims', 'Delivered a matched set ready for product pages'],
         fig: '1', lab: 'sample → every colourway, no extra reshoots',
         credits: 'Production: Marushka Johannes', real: true
       },
@@ -939,22 +939,22 @@
           { src: 'media/mesh-ghost.jpg',         alt: 'The burnout-mesh dress extracted to a clean ghost-mannequin, the floral devoré pattern and sheer mesh kept intact' }
         ],
         tags: ['Photoshop UXP', 'Replicate + Gemini', 'Layered PSD', 'Batch pipeline', 'OCR brand-lock'],
-        brief: 'E-commerce needs clean, standalone ghost-mannequin assets, but garments get shot on live models for studio speed. Cutting out talent, rebuilding collars and retouching the internal hollow was the post-production bottleneck, so I built a native Photoshop plugin to automate the whole extraction-and-reconstruction pipeline inside the retoucher’s workspace.',
+        brief: 'E-commerce needs clean, standalone ghost-mannequin images, but garments are usually shot on live models. Cutting out the model, rebuilding collars and retouching the internal hollow was a post-production bottleneck, so I built a native Photoshop plugin to automate the extraction and reconstruction inside the retoucher’s workspace.',
         role: 'Design and engineering, I identified the operational gap and built the plugin end to end.',
-        approach: ['Native Photoshop UXP plugin (JavaScript / CSS / HTML), Replicate and Google Gemini called in-app, no round-tripping between tools', 'Nine diffusion engines orchestrated, incl. Gemini 3 Pro Image (Nano-Banana Pro) and ByteDance Seedream 5 Pro, via affirmative prompt frameworks that isolate the garment and synthesise a natural hollow body', 'Non-destructive layered PSD assembled automatically: original source, auto-masked AI render, optional neck-comp layer, swappable studio backdrop and a dynamically scaled contact shadow', 'Gemini OCR reads real logo copy, typography and apparel text and locks the exact strings into the prompt, stopping diffusion hallucination and protecting brand integrity', 'A guided Build → Retouch → Colour → Deliver panel with ghost-mannequin, flat-lay and hanging output modes, rendering engines side by side so the retoucher picks the best before cleaning the background', 'Folder-level batch queue with budget caps and CSV generation logs for production at scale'],
+        approach: ['Native Photoshop plugin built in UXP, with image generation called from inside the app, so there is no round-tripping between tools', 'Nine image models compared side by side, so the retoucher picks the strongest result for each garment', 'Non-destructive layered PSD assembled automatically, so every step stays editable', 'Text-recognition step protects logos and printed copy, so generated images keep brand details accurate', 'A guided workflow from build through delivery, with ghost-mannequin, flat-lay and hanging outputs', 'Batch processing for production volume'],
         fig: '9', lab: 'diffusion engines, one in-Photoshop pipeline',
         credits: 'Design & engineering: Marushka Johannes', real: true
       },
       ingest: {
         meta: 'Tooling · Pipeline automation', title: 'Multi-Category Ingestion Engine',
-        cover: 'media/ingest-panel.jpg', coverAlt: 'The plugin running two batch workflows side by side inside Photoshop, vendor (3P) and Studio, matched to one brand on a 53-image set',
+        cover: 'media/ingest-panel.jpg', coverAlt: 'The plugin running two batch workflows side by side inside Photoshop, supplier and studio, matched to one brand on a large batch',
         shots: [
-          { src: 'media/ingest-panel.jpg', alt: 'The plugin running two batch workflows side by side inside Photoshop, vendor (3P) and Studio, matched to one brand on a 53-image set' }
+          { src: 'media/ingest-panel.jpg', alt: 'The plugin running two batch workflows side by side inside Photoshop, supplier and studio, matched to one brand on a large batch' }
         ],
         tags: ['Photoshop UXP', 'Brand auto-match', 'Batch processing', '5 category presets', 'Non-destructive'],
-        brief: 'E-commerce post-production runs on two asset streams: high-resolution internal studio shoots and third-party vendor imagery that arrives in mismatched crops, aspect ratios and white balances. Standardising both by hand was a cross-team bottleneck, so I designed and built a Photoshop UXP panel to intake, cut out, align and output high-volume assets at scale.',
+        brief: 'E-commerce post-production works from two streams: studio shoots, and third-party imagery that arrives with mismatched crops, ratios and white balance. Standardising both by hand was a cross-team bottleneck, so I designed and built a Photoshop panel to intake, cut out, align and output high-volume assets.',
         role: 'Design and engineering, I designed and built the automation panel end to end.',
-        approach: ['Dedicated presets for five product categories, Apparel, Footwear, Accessories, Home and Tech, so crop, canvas and margin rules stay unified across internal shoots and vendor files', 'Automated string-matching scans the source folders and resolves a brand to its spec with no manual input (e.g. a sneaker brand’s name → that brand’s margins)', 'Non-destructive assembly, automated background removal and subject centering, output as separate Product, Contact Shadow and Solid Background layers to protect retouching flexibility', 'Controlled batches (~10 images at a time) with Pause, Resume and one-click Merge, Save & Close All routines that flush memory and write structured exports to /completed', 'Cut per-SKU ingestion turnaround by ~75%, eliminated cross-departmental crop variance, and freed retouchers for high-fidelity creative work instead of manual prep'],
+        approach: ['Presets for five product categories, so crop, canvas and margin rules stay consistent across studio and supplier files', 'Automatic matching of each brand to its specification from the folder structure, with no manual input', 'Non-destructive output: product, contact shadow and background on separate layers, so retouchers keep full control', 'Controlled batch processing that keeps the workstation stable at volume', 'Around 75% faster per-SKU ingestion, with crop variance removed across teams'],
         fig: '~75%', lab: 'faster per-SKU ingestion, zero crop variance',
         credits: 'Design & engineering: Marushka Johannes', real: true
       },
@@ -966,9 +966,9 @@
           { src: 'media/restyle-after.jpg', alt: 'AI structural restyle, the handles rebuilt upright and structured with generative inpainting, no reshoot' }
         ],
         tags: ['Generative inpainting', 'Structural restyle', 'No reshoot', 'Auto meta-tagging', 'Catalog-ready'],
-        brief: 'A raw studio capture came in with the handles dropped and shapeless, off-brief against the creative guidelines. Rather than booking a reshoot, I rebuilt the handles upright and structured with generative inpainting, then paired the finished asset with automated descriptive metadata and taxonomy tags, ingestion-ready for e-commerce search and cataloguing.',
+        brief: 'A studio capture came in with the handles dropped and shapeless, off-brief against the creative guidelines. Rather than book a reshoot, I rebuilt the handles upright and structured using generative inpainting, then tagged the finished asset with metadata so it was ready for catalogue search.',
         role: 'AI production and retouch, structural restyle and catalog finishing.',
-        approach: ['Diagnosed an on-set styling oversight, dropped, shapeless handles, against the creative guidelines', 'Reconstructed upright, structured handles with generative inpainting, matching the original leather, stitching and hardware', 'Held the rest of the capture untouched, colour, suede texture and branding intact', 'Paired the finished asset with automated descriptive metadata and taxonomy tags for e-commerce search', 'Delivered a catalog-ready image with no studio reshoot cost'],
+        approach: ['Identified an on-set styling miss against the creative guidelines', 'Rebuilt the handles upright and structured, matching the original leather, stitching and hardware', 'Left colour, suede texture and branding untouched', 'Added descriptive metadata and taxonomy tags for catalogue search', 'Delivered a catalogue-ready image with no reshoot'],
         fig: '0', lab: 'reshoots, the styling fixed in post',
         credits: 'Retouch & production: Marushka Johannes', real: true
       }
