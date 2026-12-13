@@ -463,14 +463,14 @@
 
     <article class="case reveal">
       <button class="still" type="button" data-case="styling" aria-label="Open the AI styling correction case study">
-        <img src="media/restyle-after.jpg" alt="A suede bowling bag with its handles rebuilt upright and structured, AI styling correction" loading="lazy" decoding="async">
+        <img src="media/beauty-black.jpg" alt="A model with a minimal makeup finish, retouched without a reshoot" loading="lazy" decoding="async">
         <span class="cap">Retouch</span>
       </button>
       <div class="meta">
-        <p class="mline">Styling correction · Retouch</p>
-        <h3>Restyled, not re-shot</h3>
-        <p class="desc">A studio capture came in with the handles dropped and shapeless. Instead of a reshoot, I rebuilt them upright and structured with generative inpainting, then auto-tagged the finished asset, ingestion-ready for catalog.</p>
-        <div class="outcome"><span class="fig">0</span><span class="lab">reshoots, the styling fixed in post</span></div>
+                <p class="mline">Beauty retouch · Styling</p>
+                <h3>Styled, not re-shot</h3>
+                <p class="desc">A look often misses by a small amount: a lip shade, a stray strand, a hairstyle that does not sit right. I paint makeup touch-ups into the image and restyle hair and makeup in post, so a campaign can change its look without bringing the model back.</p>
+        <div class="outcome"><span class="fig">0</span><span class="lab">reshoots for makeup and hair changes</span></div>
         <button class="case-link" type="button" data-case="styling">View case study <span class="arr">→</span></button>
       </div>
     </article>
@@ -960,18 +960,19 @@
         credits: 'Design & engineering: Marushka Johannes', real: true
       },
       styling: {
-        meta: 'Styling correction · Retouch', title: 'Restyled, not re-shot',
-        cover: 'media/restyle-after.jpg', coverAlt: 'A suede bowling bag with its handles rebuilt upright and structured, AI styling correction',
+        meta: 'Beauty retouch · Styling', title: 'Styled, not re-shot',
+        cover: 'media/beauty-black.jpg', coverAlt: 'A model with a minimal makeup finish, retouched without a reshoot',
         shots: [
-          { src: 'media/restyle-before.jpg', alt: 'Original capture, the bag came in with its handles dropped and collapsed, off-brief against the guidelines' },
-          { src: 'media/restyle-after.jpg', alt: 'AI structural restyle, the handles rebuilt upright and structured with generative inpainting, no reshoot' }
+          { src: 'media/beauty-black.jpg', alt: 'A model with a minimal makeup finish, retouched without a reshoot' },
+          { src: 'media/beauty-navy.jpg', alt: 'A model with short natural hair and a clean, finished makeup look' },
+          { src: 'media/beauty-red.jpg', alt: 'The same kind of look restyled in post, with curly hair and a defined lip and eye' }
         ],
-        tags: ['Generative inpainting', 'Structural restyle', 'No reshoot', 'Auto meta-tagging', 'Catalog-ready'],
-        brief: 'A studio capture came in with the handles dropped and shapeless, off-brief against the creative guidelines. Rather than book a reshoot, I rebuilt the handles upright and structured using generative inpainting, then tagged the finished asset with metadata so it was ready for catalogue search.',
-        role: 'AI production and retouch, structural restyle and catalog finishing.',
-        approach: ['Identified an on-set styling miss against the creative guidelines', 'Rebuilt the handles upright and structured, matching the original leather, stitching and hardware', 'Left colour, suede texture and branding untouched', 'Added descriptive metadata and taxonomy tags for catalogue search', 'Delivered a catalogue-ready image with no reshoot'],
-        fig: '0', lab: 'reshoots, the styling fixed in post',
-        credits: 'Retouch & production: Marushka Johannes', real: true
+        tags: ['Painted makeup touch-up', 'Hair restyle in post', 'Look variants', 'No reshoot'],
+        brief: 'Beauty and campaign looks often miss by a small margin: a lip shade, a stray strand, or a hairstyle that does not sit right. Rebooking the model and the studio for that is expensive, so I paint makeup touch-ups into the image and restyle hair and makeup in post. A single shoot can then carry several looks, and the fixes happen without a reshoot.',
+        role: 'Retouch and styling direction: painted makeup touch-ups, hair and makeup restyling in post, and the final grade.',
+        approach: ['Painted makeup touch-ups directly onto the image, keeping skin texture and detail natural', 'Restyled hair and makeup in post, so one shoot can deliver several looks', 'Kept each model’s features, skin tone and expression true to the original', 'Matched every finished look to the campaign’s light and colour grade', 'Delivered catalogue-ready images with no reshoot'],
+        fig: '0', lab: 'reshoots for makeup and hair changes',
+        credits: 'Retouch & styling: Marushka Johannes', real: true
       }
     };
     var order = ['hbc', 'ingest', 'onmodel', 'colourways', 'styling', 'capsule'];
