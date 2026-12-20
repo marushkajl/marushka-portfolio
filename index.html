@@ -402,12 +402,12 @@
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>Selected frames</h2></div>
   <div class="gallery reveal">
-    <div class="gcard"><img src="media/denim-model.webp" alt="Model laughing in an oversized denim jacket and white tank, AI on-model image" loading="lazy" decoding="async"></div>
     <div class="gcard"><img src="media/jeans-model.webp" alt="Model in a white tee and straight dark-wash jeans, AI on-model image" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/denim-model.webp" alt="Model laughing in an oversized denim jacket and white tank, AI on-model image" loading="lazy" decoding="async"></div>
     <div class="gcard"><img src="media/jackie-burgundy.webp" alt="Leather hobo bag in burgundy, AI product image" loading="lazy" decoding="async"></div>
     <div class="gcard"><img src="media/blazer-flat.webp" alt="Burgundy double-breasted wool blazer, flat product shot" loading="lazy" decoding="async"></div>
     <div class="gcard"><img src="media/fringe-flat.webp" alt="Burgundy satin one-shoulder fringe dress, flat product shot" loading="lazy" decoding="async"></div>
-    <div class="gcard"><img src="media/suit-model.webp" alt="Model in a burgundy double-breasted suit against a plaster wall, AI campaign image" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/sheer-onmodel.jpg" alt="A sheer one-shoulder chiffon top on a model, AI on-model image" loading="lazy" decoding="async"></div>
   </div>
 </div></section>
 
@@ -457,7 +457,7 @@
 
     <article class="case reveal">
       <button class="still" type="button" data-case="onmodel" aria-label="Open the On-model case study">
-        <img src="media/suit-model.webp" alt="A burgundy double-breasted suit on a model, AI on-model image built from flats" loading="lazy" decoding="async">
+        <img src="media/jeans-model.webp" alt="Model in a white tee and dark-wash wide-leg jeans, AI on-model image built from flats" loading="lazy" decoding="async">
         <span class="cap">On-model generation</span>
       </button>
       <div class="meta">
@@ -910,16 +910,16 @@
     var cases = {
       onmodel: {
         meta: 'On-model generation · E-commerce', title: 'On-model, no model call',
-        cover: 'media/suit-model.webp', coverAlt: 'A burgundy double-breasted suit on a model, AI on-model image built from flat product shots',
+        cover: 'media/jeans-model.webp', coverAlt: 'Model in a white tee and dark-wash wide-leg jeans, AI on-model image built from flat product shots',
         shots: [
+          { src: 'media/jeans-model.webp',       alt: 'The tee and jeans styled together on a model, AI on-model image, no studio day' },
           { src: 'media/suit-blazer-flat.webp',  alt: 'Burgundy double-breasted blazer, flat product shot, one of the inputs' },
           { src: 'media/suit-trousers-flat.webp', alt: 'Matching burgundy pleated trousers, flat product shot, the second input' },
           { src: 'media/suit-model.webp',        alt: 'The two flats styled together on a model, AI on-model image, no studio day' },
           { src: 'media/denim-flat.webp',        alt: 'Oversized mid-blue denim jacket, flat product shot' },
           { src: 'media/denim-model.webp',       alt: 'The denim jacket on a model, AI on-model image' },
           { src: 'media/tee-ivory.webp',         alt: 'An ivory double-sleeve tee, flat product shot, one of the inputs' },
-          { src: 'media/jeans-flat.webp',        alt: 'Straight dark-wash jeans, flat product shot, the second input' },
-          { src: 'media/jeans-model.webp',       alt: 'The tee and jeans styled together on a model, AI on-model image, no studio day' }
+          { src: 'media/jeans-flat.webp',        alt: 'Straight dark-wash jeans, flat product shot, the second input' }
         ],
         tags: ['Flat-lay to on-model', 'Womenswear & menswear', 'Consistent model', 'True fit & fabric'],
         brief: 'Flat-lay and sample garments, womenswear and menswear, turned into on-model campaign and product-page images. One consistent model, light and set, generated from the product shot: a blazer and trousers shot flat, then styled into a single on-model look.',
