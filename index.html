@@ -226,10 +226,16 @@
   .affil .acard h4 { font-size: 0.9375rem; }
   .affil .acard p { color: var(--muted); font-size: 0.8125rem; margin-top: 6px; line-height: 1.5; }
   .xp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .xp li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 18px; padding: 18px 2px; border-bottom: 1px solid var(--line); }
-  .xp .xrole h4 { font-size: 1.0625rem; display: inline; }
-  .xp .xrole span { color: var(--muted); font-size: 0.9375rem; }
-  .xp .xdate { color: var(--muted); font-size: 0.8125rem; letter-spacing: .04em; white-space: nowrap; }
+  .xp > li, .xp > div { display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 6px 24px; padding: 20px 2px; border-bottom: 1px solid var(--line); }
+  .xp .xdate { color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
+  .xp h3, .xp dt { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; color: var(--ink); }
+  .xp p, .xp dd { margin: 4px 0 0; max-width: 66ch; font-size: 1rem; line-height: 1.55; }
+  .xp dd { margin-top: 0; }
+  .xp ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .xp ul li { position: relative; padding-left: 20px; font-size: 1rem; line-height: 1.5; }
+  .xp ul li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+  .xp-intro { max-width: 62ch; margin-bottom: 28px; }
+  @media (max-width: 640px) { .xp > li, .xp > div { grid-template-columns: 1fr; } }
   @media (max-width: 680px) { .affil, .award { grid-template-columns: 1fr; } }
 
   /* --- Course badges: continuous running strip --- */
@@ -787,11 +793,29 @@
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>Experience</h2></div>
   <ul class="xp reveal">
-    <li><div class="xrole"><h4>AI Creative Producer</h4> <span>· Bash</span></div><span class="xdate">Since 2023</span></li>
-    <li><div class="xrole"><h4>Professional Photographer</h4> <span>· Marushka Bridgens Art &amp; Photography</span></div><span class="xdate">Since 2013</span></li>
-    <li><div class="xrole"><h4>Imaging Specialist</h4> <span>· Hirt &amp; Carter</span></div><span class="xdate">2022 to 2023</span></li>
-    <li><div class="xrole"><h4>Photo Retoucher</h4> <span>· Niche Communications</span></div><span class="xdate">2017 to 2018</span></li>
+    <li><span class="xdate">2023 to now</span><div class="xbody"><h3>AI Creative Producer and Studio Quality Control, Bash</h3>
+      <p>I turn AI from an experiment into production tools a studio can rely on.</p>
+      <ul>
+        <li>Own image quality, with AI held to the same bar as photography</li>
+        <li>Train creative teams through playbooks and workshops</li>
+        <li>Report production numbers to leadership every week</li>
+        <li>Test new AI tools, and guide usage rights and IP</li>
+      </ul>
+    </div></li>
+    <li><span class="xdate">2013 to now</span><div class="xbody"><h3>Photographer and Retoucher, Marushka Bridgens Art &amp; Photography</h3><p>My own business, and my main work from 2018 to 2022. Product, food, portrait, event and art photography for brands, agencies and private clients, from brief to final image.</p></div></li>
+    <li><span class="xdate">2022 to 2023</span><div class="xbody"><h3>Imaging Specialist, Hirt &amp; Carter</h3><p>Asset verification, large-scale imaging, advanced retouching and digital asset management.</p></div></li>
+    <li><span class="xdate">2017 to 2018</span><div class="xbody"><h3>Photo Retoucher, Niche Communications</h3><p>Digital photo retouching, in a team where quality came first.</p></div></li>
   </ul>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>How I work</h2></div>
+  <p class="xp-intro reveal">I direct AI images with the same care as a studio shoot. Consumer rights have always been part of that: people should receive what they see.</p>
+  <dl class="xp hiw reveal">
+    <div><dt>Problem solving</dt><dd>Look at how a business works, find out what its people need, then design and build the tools that help</dd></div>
+    <div><dt>Quality control</dt><dd>Check that every AI image is a direct reflection of the actual garment</dd></div>
+    <div><dt>Built to hand over</dt><dd>Give every tool a clear guide, so the team can run it</dd></div>
+  </dl>
 </div></section>
 
 <section class="block contact" id="contact"><div class="wrap">
