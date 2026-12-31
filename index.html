@@ -2,16 +2,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marushka Johannes</title>
 <meta name="claude:search" content="One-page portfolio for an AI creative director and visual strategist specialising in fashion and product imagery. Visitors browse case studies, open each one to see before-and-after images, try an interactive colourway and styling toggle, watch a recording of a plugin in action, and request a CV or send a message. Clean minimal layout in light and dark themes. Also known as a creative portfolio or an AI imagery showcase.">
-<meta name="description" content="Marushka Johannes, AI creative director and producer. Fashion and product imagery: on-model shots, colourways and catalog-ready content, generated from a single sample.">
+<meta name="description" content="Marushka Johannes, AI creative director and producer. Fashion and product imagery: on-model shots, colourways and catalogue-ready content, generated from a single sample.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Marushka Johannes, Visual Strategist &amp; Producer">
-<meta property="og:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalog-ready, without the reshoot.">
+<meta property="og:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalogue-ready, without the reshoot.">
 <meta property="og:image" content="media/denim-model.webp">
 <meta property="og:url" content="https://marushkajl.github.io/marushka-portfolio/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Marushka Johannes, AI Creative Director &amp; Producer">
-<meta name="twitter:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalog-ready, without the reshoot.">
+<meta name="twitter:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalogue-ready, without the reshoot.">
 <meta name="twitter:image" content="media/denim-model.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f1efe9'/><circle cx='16' cy='16' r='7.5' fill='none' stroke='%233f7391' stroke-width='2.5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +98,8 @@
   /* --- Hero --- */
   .hero { padding-block: clamp(56px, 11vw, 116px) clamp(44px, 7vw, 80px); background: radial-gradient(70% 60% at 88% -10%, rgba(134,178,206,.18), transparent 72%); }
   .hero .name { font-size: 0.8125rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
-  .hero h1 { font-size: clamp(2.5rem, 8.5vw, 5.25rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 18px 0 0; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 4.25rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 18px 0 0; }
+  .hero h1 .nb { white-space: nowrap; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: clamp(1.125rem, 2.4vw, 1.4375rem); line-height: 1.5; color: var(--fg); max-width: 32ch; margin-top: 28px; }
   .hero .avail { display: flex; align-items: center; gap: 10px; margin-top: 34px; color: var(--muted); font-size: 0.9375rem; }
@@ -216,12 +217,12 @@
   .press .lbl { font-size: 0.6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .press .item { font-size: 0.8125rem; color: var(--fg); }
   /* --- Recognition + experience --- */
-  .award { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; border: 1px solid var(--line); background: var(--surface); padding: 24px; }
+  .award { margin-top: 20px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; border: 1px solid var(--line); background: var(--surface); padding: 24px; }
   .award-badge { font-family: var(--font-head); font-weight: 600; font-size: 1.3125rem; letter-spacing: -0.02em; color: var(--bg); background: var(--ink); width: 78px; height: 78px; display: grid; place-items: center; text-align: center; line-height: 1; flex: none; }
   .award-body .mline { font-size: 0.8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 4px; }
   .award-body h3 { font-size: 1.25rem; }
   .award-body p.ab { color: var(--muted); font-size: 0.9375rem; margin-top: 8px; line-height: 1.55; }
-  .affil { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .affil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .affil .acard { background: var(--bg); padding: 22px; }
   .affil .acard h4 { font-size: 0.9375rem; }
   .affil .acard p { color: var(--muted); font-size: 0.8125rem; margin-top: 6px; line-height: 1.5; }
@@ -364,7 +365,7 @@
   .cs-nav .dir { font-size: 0.6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .cs-nav .nx { text-align: right; align-items: flex-end; }
 
-  @media (max-width: 760px) { .hero .wrap { grid-template-columns: 1fr; gap: 34px; } .portrait-col { max-width: 300px; } }
+  @media (max-width: 760px) { .hero h1 { font-size: clamp(2rem, 10.6vw, 4.25rem); } .hero .wrap { grid-template-columns: 1fr; gap: 34px; } .portrait-col { max-width: 300px; } }
   @media (max-width: 700px) {
     .case { grid-template-columns: 1fr; gap: 18px; }
     .focus-grid, .quotes { grid-template-columns: 1fr; }
@@ -433,9 +434,9 @@
   <div class="intro">
     <p class="name">Marushka Johannes</p>
     <p class="eyebrow">Visual Strategist &amp; Producer · Cape Town</p>
-    <h1>Catalog-ready imagery, <em>generated.</em></h1>
-    <p class="lead">Thirteen years in commercial photography and retouching, now directing catalog production end to end through AI pipelines I build myself. On-model shots, every colourway, e-commerce-ready. One sample in, a full campaign out. No reshoot.</p>
-    <p class="bio">I take messy, high-volume production pipelines and turn them into smooth, reliable ones, directing high-end studio shoots, training retouchers, and engineering custom Photoshop plugins that run generative AI inside the retoucher's own workspace. The result: catalog quality held to brand standard, at scale, without adding headcount.</p>
+    <h1><span class="nb">Catalogue-ready</span> imagery, <em>generated.</em></h1>
+    <p class="lead">Thirteen years in commercial photography and retouching, now directing catalogue production end to end through AI pipelines I build myself. On-model shots, every colourway, e-commerce-ready. One sample in, a full campaign out. No reshoot.</p>
+    <p class="bio">I take messy, high-volume production pipelines and turn them into smooth, reliable ones, directing high-end studio shoots, training retouchers, and engineering custom Photoshop plugins that run generative AI inside the retoucher's own workspace. The result: catalogue quality held to brand standard, at scale, without adding headcount.</p>
     <div class="avail"><span class="dot"></span> Open to senior roles, consulting &amp; select projects · remote-friendly</div>
     <div class="cta-row">
       <a class="btn primary" href="#contact">Start a project</a>
@@ -471,7 +472,7 @@
 <section class="block" id="work"><div class="wrap">
   <div class="shead reveal">
     <h2>Selected work</h2>
-    <span class="count">01, 06</span>
+    <span class="count">6 projects</span>
   </div>
   <div class="work">
 
@@ -573,7 +574,7 @@
 
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>On-model in, hollow-body out</h2></div>
-  <p class="scap reveal">Drag to compare the on-model capture with the AI ghost-mannequin my Photoshop plugin extracts from it, the model, background and pose stripped away, the collar and hollow body rebuilt into a clean, standalone catalog asset.</p>
+  <p class="scap reveal">Drag to compare the on-model capture with the AI ghost-mannequin my Photoshop plugin extracts from it, the model, background and pose stripped away, the collar and hollow body rebuilt into a clean, standalone catalogue asset.</p>
   <div class="ba reveal" id="ba2">
     <div class="ba-layer ba-after"><img src="media/fringe-ghost.webp" alt="The fringe dress as a clean AI ghost-mannequin, extracted from the on-model shot"></div>
     <div class="ba-layer ba-before"><img src="media/fringe-onmodel.webp" alt="The original on-model capture of the fringe dress"></div>
@@ -617,14 +618,6 @@
 
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>Recognition</h2></div>
-  <div class="award reveal">
-    <div class="award-badge">GWR™</div>
-    <div class="award-body">
-      <p class="mline">Guinness World Records™ · with Microsoft AI Skills · 2025</p>
-      <h3>Guinness World Records™ Title Holder</h3>
-      <p class="ab">One of 125,151 people who set the Guinness World Records™ title for the most users to take an online, multi-level AI lesson in 24 hours, with Microsoft AI Skills, on 8 April 2025.</p>
-    </div>
-  </div>
   <div class="affil reveal">
     <div class="acard">
       <h4>Women in AI</h4>
@@ -637,6 +630,14 @@
     <div class="acard">
       <h4>University of Oxford, Saïd Business School</h4>
       <p>AI &amp; digital transformation in government (with UNESCO)</p>
+    </div>
+  </div>
+  <div class="award reveal">
+    <div class="award-badge">GWR™</div>
+    <div class="award-body">
+      <p class="mline">Guinness World Records™ · with Microsoft AI Skills · 2025</p>
+      <h3>Guinness World Records™ Title Holder</h3>
+      <p class="ab">One of 125,151 people who set the Guinness World Records™ title for the most users to take an online, multi-level AI lesson in 24 hours, with Microsoft AI Skills, on 8 April 2025.</p>
     </div>
   </div>
 </div>
@@ -695,7 +696,7 @@
 <section class="block approach" id="approach"><div class="wrap">
   <div class="shead reveal"><h2>Approach</h2></div>
   <p class="big reveal">A fashion eye, directed through an AI pipeline.</p>
-  <p class="body reveal">I pair studio art direction with generative tools, inpainting, recolour, retouch and automated tagging, so the output looks shot, not generated, and lands ready for catalog. Fit, fabric, colour and shadow hold up at campaign scale. The aim isn't speed for its own sake, but a repeatable pipeline that keeps a brand's look consistent across every product, colourway and channel.</p>
+  <p class="body reveal">I pair studio art direction with generative tools, inpainting, recolour, retouch and automated tagging, so the output looks shot, not generated, and lands ready for catalogue. Fit, fabric, colour and shadow hold up at campaign scale. The aim isn't speed for its own sake, but a repeatable pipeline that keeps a brand's look consistent across every product, colourway and channel.</p>
   <p class="body reveal">And it's built to be handed over. I vet commercial AI models in an isolated sandbox before they touch production, set brand-lock and IP safeguards so synthetic imagery stays compliant, and codify each tool into a plain-English playbook so a whole team can run it, not just me. Craft at the front, governance underneath.</p>
   <div class="pipeline reveal">
     <span class="step">Sample</span><span class="sep">/</span>
@@ -718,75 +719,7 @@
     <div class="cell"><h3>On-model generation</h3><p>Flat-lay and sample garments turned into on-model campaign and PDP images.</p></div>
     <div class="cell"><h3>Colourways &amp; recolour</h3><p>One sample recoloured to the full range, fabric and shadow rebuilt per colour.</p></div>
     <div class="cell"><h3>Styling correction</h3><p>Generative inpainting fixes on-set oversights, dropped handles, creases, strap position, with no studio reshoot.</p></div>
-    <div class="cell"><h3>Catalog delivery</h3><p>Catalog-ready assets with automated meta-tagging and taxonomy for e-commerce search.</p></div>
-  </div>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <div class="shead reveal"><h2>Capabilities</h2></div>
-  <div class="caps reveal">
-    <div class="grp">
-      <div class="glabel">Craft</div>
-      <div class="tags2">
-        <span class="tag2">Commercial photography</span>
-        <span class="tag2">Product &amp; e-commerce</span>
-        <span class="tag2">High-end retouching</span>
-        <span class="tag2">Colour correction</span>
-        <span class="tag2">Art direction</span>
-        <span class="tag2">Studio production</span>
-        <span class="tag2">Image quality assessment</span>
-        <span class="tag2">Brand consistency</span>
-      </div>
-    </div>
-    <div class="grp">
-      <div class="glabel">AI &amp; tooling</div>
-      <div class="tags2">
-        <span class="tag2">Photoshop UXP plugins</span>
-        <span class="tag2">JavaScript / HTML / CSS</span>
-        <span class="tag2">Replicate API</span>
-        <span class="tag2">Google Gemini</span>
-        <span class="tag2">Nano-Banana Pro</span>
-        <span class="tag2">Seedream 5 Pro</span>
-        <span class="tag2">Generative inpainting</span>
-        <span class="tag2">OCR brand-lock</span>
-        <span class="tag2">Claude Code</span>
-        <span class="tag2">Nano Banana 3</span>
-        <span class="tag2">Higgsfield</span>
-        <span class="tag2">LoveArt</span>
-        <span class="tag2">Midjourney</span>
-        <span class="tag2">Adobe Creative Suite</span>
-        <span class="tag2">AI generation workflows</span>
-        <span class="tag2">AI-assisted post-production</span>
-      </div>
-    </div>
-    <div class="grp">
-      <div class="glabel">Pipeline &amp; ops</div>
-      <div class="tags2">
-        <span class="tag2">Ghost-mannequin automation</span>
-        <span class="tag2">Batch processing</span>
-        <span class="tag2">Workflow design</span>
-        <span class="tag2">Asset ingestion &amp; standardization</span>
-        <span class="tag2">Metadata &amp; taxonomy</span>
-        <span class="tag2">AI governance &amp; IP safeguards</span>
-        <span class="tag2">Digital Asset Management</span>
-        <span class="tag2">Image review &amp; pre-QC</span>
-        <span class="tag2">Asset verification</span>
-        <span class="tag2">Workflow automation</span>
-        <span class="tag2">Process improvement</span>
-      </div>
-    </div>
-    <div class="grp">
-      <div class="glabel">Community &amp; leadership</div>
-      <div class="tags2">
-        <span class="tag2">Community engagement</span>
-        <span class="tag2">Mentorship programmes</span>
-        <span class="tag2">Mentorship masterclasses</span>
-        <span class="tag2">Strategic partnerships</span>
-        <span class="tag2">Newsletter launch &amp; growth</span>
-        <span class="tag2">Team leadership</span>
-        <span class="tag2">Knowledge sharing</span>
-      </div>
-    </div>
+    <div class="cell"><h3>Catalogue delivery</h3><p>Catalogue-ready assets with automated meta-tagging and taxonomy for e-commerce search.</p></div>
   </div>
 </div></section>
 
@@ -816,6 +749,52 @@
     <div><dt>Quality control</dt><dd>Check that every AI image is a direct reflection of the actual garment</dd></div>
     <div><dt>Built to hand over</dt><dd>Give every tool a clear guide, so the team can run it</dd></div>
   </dl>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead reveal"><h2>Capabilities</h2></div>
+  <div class="caps reveal">
+    <div class="grp">
+      <div class="glabel">Craft</div>
+      <div class="tags2">
+        <span class="tag2">Commercial photography</span>
+        <span class="tag2">High-end retouching</span>
+        <span class="tag2">Colour correction</span>
+        <span class="tag2">Art direction</span>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="glabel">AI &amp; tooling</div>
+      <div class="tags2">
+        <span class="tag2">Photoshop UXP plugins</span>
+        <span class="tag2">Claude Code</span>
+        <span class="tag2">Nano Banana 3</span>
+        <span class="tag2">Higgsfield</span>
+        <span class="tag2">LoveArt</span>
+        <span class="tag2">Midjourney</span>
+        <span class="tag2">Adobe Creative Suite</span>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="glabel">Pipeline &amp; ops</div>
+      <div class="tags2">
+        <span class="tag2">Ghost-mannequin automation</span>
+        <span class="tag2">AI governance &amp; IP safeguards</span>
+        <span class="tag2">Digital Asset Management</span>
+        <span class="tag2">Image review &amp; pre-QC</span>
+        <span class="tag2">Workflow automation</span>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="glabel">Community &amp; leadership</div>
+      <div class="tags2">
+        <span class="tag2">Community engagement</span>
+        <span class="tag2">Mentorship programmes</span>
+        <span class="tag2">Strategic partnerships</span>
+        <span class="tag2">Team leadership</span>
+      </div>
+    </div>
+  </div>
 </div></section>
 
 <section class="block contact" id="contact"><div class="wrap">
