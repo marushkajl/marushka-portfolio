@@ -163,11 +163,11 @@
   .onephoto-row button { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow: hidden; cursor: pointer; }
   .onephoto-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .onephoto-row img.ph { object-position: 50% 25%; }
-  .onephoto-still { margin-top: 36px; }
+  .onephoto-row.onephoto-still { margin-top: 36px; grid-template-columns: repeat(3, 1fr); }
   .onephoto-still img { height: auto; aspect-ratio: 3 / 4; border: 1px solid var(--line); background: var(--surface); }
   .onephoto-row button:hover img { transform: scale(1.03); }
   .onephoto-row figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
-  @media (max-width: 620px) { .onephoto-row { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } }
+  @media (max-width: 620px) { .onephoto-row { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } .onephoto-row.onephoto-still { gap: 8px; } }
   .case .mline { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
   .case h3 { font-size: clamp(1.375rem, 3.2vw, 1.875rem); }
   .case .desc { color: var(--fg); margin-top: 12px; line-height: 1.55; }
@@ -365,7 +365,7 @@
     .shead { flex-direction: column; gap: 6px; }
     .scap { margin-top: -10px; }
   }
-  @media (max-width: 620px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .gallery { gap: 8px; } }
   @media (max-width: 560px) { .cform .row { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .site nav { gap: 15px; } .site nav a { font-size: 0.8125rem; } }
   @media (prefers-reduced-motion: reduce) {
@@ -449,10 +449,7 @@
   <div class="gallery reveal">
     <div class="gcard"><img src="media/jeans-model.webp" alt="Model in a white tee and straight dark-wash jeans, AI on-model image" loading="lazy" decoding="async"></div>
     <div class="gcard"><img src="media/denim-model.webp" alt="Model laughing in an oversized denim jacket and white tank, AI on-model image" loading="lazy" decoding="async"></div>
-    <div class="gcard"><img src="media/jackie-burgundy.webp" alt="Leather hobo bag in burgundy, AI product image" loading="lazy" decoding="async"></div>
     <div class="gcard"><img src="media/blazer-flat.webp" alt="Burgundy double-breasted wool blazer, flat product shot" loading="lazy" decoding="async"></div>
-    <div class="gcard"><img src="media/fringe-flat.webp" alt="Burgundy satin one-shoulder fringe dress, flat product shot" loading="lazy" decoding="async"></div>
-    <div class="gcard"><img src="media/sheer-onmodel.jpg" alt="A sheer one-shoulder chiffon top on a model, AI on-model image" loading="lazy" decoding="async"></div>
   </div>
 </div></section>
 
@@ -581,7 +578,6 @@
   </div>
   <div class="onephoto-row onephoto-still reveal">
     <figure><img src="media/fringe-set-onmodel.webp" alt="The burgundy one-shoulder fringe dress on a model, full length" width="1500" height="2000" loading="lazy" decoding="async"><figcaption>On-model</figcaption></figure>
-    <figure><img src="media/fringe-set-front.webp" alt="The fringe dress as an AI ghost mannequin, front view with the long side fringe" width="1466" height="2000" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, front</figcaption></figure>
     <figure><img src="media/fringe-set-back.webp" alt="The fringe dress as an AI ghost mannequin, back view with the zip" width="1466" height="2000" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, back</figcaption></figure>
     <figure><img src="media/fringe-set-closeup.webp" alt="Close-up of the layered burgundy fringe at the waist and sleeve" width="900" height="1230" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, close-up</figcaption></figure>
   </div>
