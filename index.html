@@ -1,16 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marushka Johannes</title>
-<meta name="claude:search" content="One-page portfolio for an AI creative director and visual strategist specialising in fashion and product imagery. Visitors browse case studies, open each one to see before-and-after images, try an interactive colourway and styling toggle, watch a recording of a plugin in action, and request a CV or send a message. Clean minimal layout in light and dark themes. Also known as a creative portfolio or an AI imagery showcase.">
-<meta name="description" content="Marushka Johannes, AI creative director and producer. Fashion and product imagery: on-model shots, colourways and catalogue-ready content, generated from a single sample.">
+<meta name="claude:search" content="One-page portfolio for an AI Creative Producer specialising in fashion and product imagery. Visitors browse case studies, open each one to see before-and-after images, try an interactive colourway and styling toggle, and request a CV or send a message. Clean minimal layout in light and dark themes. Also known as a creative portfolio or an AI imagery showcase.">
+<meta name="description" content="Marushka Johannes, AI Creative Producer. Fashion and product imagery: on-model shots, colourways and catalogue-ready content, generated from a single sample.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Marushka Johannes, Visual Strategist &amp; Producer">
+<meta property="og:title" content="Marushka Johannes, AI Creative Producer">
 <meta property="og:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalogue-ready, without the reshoot.">
 <meta property="og:image" content="media/denim-model.webp">
 <meta property="og:url" content="https://marushkajl.github.io/marushka-portfolio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Marushka Johannes, AI Creative Director &amp; Producer">
+<meta name="twitter:title" content="Marushka Johannes, AI Creative Producer">
 <meta name="twitter:description" content="Fashion & product imagery, generated. Flat-lay to on-model, every colourway, catalogue-ready, without the reshoot.">
 <meta name="twitter:image" content="media/denim-model.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f1efe9'/><circle cx='16' cy='16' r='7.5' fill='none' stroke='%233f7391' stroke-width='2.5'/></svg>">
@@ -164,11 +164,12 @@
   .onephoto-row button { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow: hidden; cursor: pointer; }
   .onephoto-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .onephoto-row img.ph { object-position: 50% 25%; }
-  .onephoto-row.onephoto-still { margin-top: 36px; grid-template-columns: repeat(3, 1fr); }
+  .onephoto-row.onephoto-three { grid-template-columns: repeat(3, 1fr); }
+  .onephoto-row.onephoto-still { margin: 36px auto 0; max-width: 640px; grid-template-columns: repeat(2, 1fr); }
   .onephoto-still img { height: auto; aspect-ratio: 3 / 4; border: 1px solid var(--line); background: var(--surface); }
   .onephoto-row button:hover img { transform: scale(1.03); }
   .onephoto-row figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
-  @media (max-width: 620px) { .onephoto-row { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } .onephoto-row.onephoto-still { gap: 8px; } }
+  @media (max-width: 620px) { .onephoto-row { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } .onephoto-row.onephoto-still, .onephoto-row.onephoto-three { gap: 8px; } }
   .case .mline { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
   .case h3 { font-size: clamp(1.375rem, 3.2vw, 1.875rem); }
   .case .desc { color: var(--fg); margin-top: 12px; line-height: 1.55; }
@@ -201,11 +202,6 @@
   .swap-chip:hover { border-color: var(--muted); }
   .swap-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .swap-chip .sw { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(120,113,105,.4); flex: none; }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
-  .trio figure { margin: 0; }
-  .trio img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--line); background: var(--surface); }
-  .trio figcaption { margin-top: 10px; font-size: 0.75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  @media (max-width: 560px) { .trio { gap: 8px; } .trio figcaption { font-size: 0.6875rem; letter-spacing: .08em; } }
 
   /* --- Testimonials + press --- */
   .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -275,9 +271,6 @@
   .pipeline { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 34px; align-items: center; }
   .pipeline .step { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); font-weight: 500; }
   .pipeline .sep { color: var(--accent-dim); font-size: 0.8125rem; }
-  .proc { margin: 36px 0 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
-  .proc img { width: 100%; height: auto; display: block; }
-  .proc figcaption { font-size: 0.8125rem; color: var(--muted); padding: 12px 16px; border-top: 1px solid var(--line); }
 
   /* --- Focus --- */
   .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
@@ -433,7 +426,7 @@
 <header class="hero" id="top"><div class="wrap">
   <div class="intro">
     <p class="name">Marushka Johannes</p>
-    <p class="eyebrow">Visual Strategist &amp; Producer · Cape Town</p>
+    <p class="eyebrow">AI Creative Producer · Cape&nbsp;Town</p>
     <h1><span class="nb">Catalogue-ready</span> imagery, <em>generated.</em></h1>
     <p class="lead">Thirteen years in commercial photography and retouching, now directing catalogue production end to end through AI pipelines I build myself. On-model shots, every colourway, e-commerce-ready. One sample in, a full campaign out. No reshoot.</p>
     <p class="bio">I take messy, high-volume production pipelines and turn them into smooth, reliable ones, directing high-end studio shoots, training retouchers, and engineering custom Photoshop plugins that run generative AI inside the retoucher's own workspace. The result: catalogue quality held to brand standard, at scale, without adding headcount.</p>
@@ -527,11 +520,14 @@
       </div>
     </article>
 
-    <article class="case reveal">
-      <button class="still" type="button" data-case="colourways" aria-label="Open the Colourways case study">
-        <img src="media/jackie-burgundy.webp" alt="Leather hobo bag recoloured to burgundy, AI colourway from one sample" loading="lazy" decoding="async">
-        <span class="cap">Colourways</span>
-      </button>
+    <article class="case case-wide reveal">
+      <div class="onephoto">
+        <div class="onephoto-row onephoto-three">
+          <figure><button type="button" data-case="colourways" aria-label="Double-sleeve tee in ivory. Open the Colourways case study"><img src="media/trio-ivory.jpg" alt="" loading="lazy" decoding="async"></button><figcaption>Ivory</figcaption></figure>
+          <figure><button type="button" data-case="colourways" aria-label="Double-sleeve tee in black. Open the Colourways case study"><img src="media/trio-black.jpg" alt="" loading="lazy" decoding="async"></button><figcaption>Black</figcaption></figure>
+          <figure><button type="button" data-case="colourways" aria-label="Double-sleeve tee in burgundy. Open the Colourways case study"><img src="media/trio-burgundy.jpg" alt="" loading="lazy" decoding="async"></button><figcaption>Burgundy</figcaption></figure>
+        </div>
+      </div>
       <div class="meta">
         <p class="mline">Colourways · Recolour</p>
         <h3>Every colourway from one shot</h3>
@@ -584,18 +580,8 @@
     <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Reveal the on-model capture and the AI ghost-mannequin">
   </div>
   <div class="onephoto-row onephoto-still reveal">
-    <figure><img src="media/fringe-set-onmodel.webp" alt="The burgundy one-shoulder fringe dress on a model, full length" width="1500" height="2000" loading="lazy" decoding="async"><figcaption>On-model</figcaption></figure>
     <figure><img src="media/fringe-set-back.webp" alt="The fringe dress as an AI ghost mannequin, back view with the zip" width="1466" height="2000" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, back</figcaption></figure>
     <figure><img src="media/fringe-set-closeup.webp" alt="Close-up of the layered burgundy fringe at the waist and sleeve" width="900" height="1230" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, close-up</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <p class="scap reveal">The same tee, three colourways, side by side. One shoot, every colour.</p>
-  <div class="trio reveal" aria-label="The tee in three colourways">
-    <figure><img src="media/trio-ivory.jpg" alt="Double-sleeve tee in ivory" loading="lazy" decoding="async"><figcaption>Ivory</figcaption></figure>
-    <figure><img src="media/trio-black.jpg" alt="Double-sleeve tee in black" loading="lazy" decoding="async"><figcaption>Black</figcaption></figure>
-    <figure><img src="media/trio-burgundy.jpg" alt="Double-sleeve tee in burgundy" loading="lazy" decoding="async"><figcaption>Burgundy</figcaption></figure>
   </div>
 </div></section>
 
@@ -707,10 +693,6 @@
     <span class="step">Tag</span><span class="sep">/</span>
     <span class="step">Deliver</span>
   </div>
-  <figure class="proc reveal">
-    <img src="media/process-retouch.webp" alt="A retouching workspace showing a leather bag with an AI recolour layer and true-colour fabric controls" loading="lazy" decoding="async">
-    <figcaption>Inside the pipeline, true-colour fabric and finishing, masked to the garment so logos and trims stay untouched.</figcaption>
-  </figure>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -840,7 +822,7 @@
 </main>
 
 <footer><div class="wrap">
-  <p>Marushka Johannes, Visual Strategist &amp; Producer</p>
+  <p>Marushka Johannes, AI Creative Producer</p>
   <p class="now"><span class="dot" aria-hidden="true"></span> Currently in Cape Town, South Africa · available worldwide</p>
   <p>© 2026</p>
 </div></footer>
@@ -853,7 +835,7 @@
     <a href="#approach">Approach</a>
     <a href="#contact">Contact</a>
   </nav>
-  <p class="drawer-foot">Visual Strategist &amp; Producer · Cape Town</p>
+  <p class="drawer-foot">AI Creative Producer · Cape Town</p>
 </div></aside>
 
 <nav class="bbar" aria-label="Quick links">
