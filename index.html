@@ -163,6 +163,8 @@
   .onephoto-row button { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow: hidden; cursor: pointer; }
   .onephoto-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .onephoto-row img.ph { object-position: 50% 25%; }
+  .onephoto-still { margin-top: 36px; }
+  .onephoto-still img { height: auto; aspect-ratio: 3 / 4; border: 1px solid var(--line); background: var(--surface); }
   .onephoto-row button:hover img { transform: scale(1.03); }
   .onephoto-row figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
   @media (max-width: 620px) { .onephoto-row { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } }
@@ -503,11 +505,15 @@
       </div>
     </article>
 
-    <article class="case reveal">
-      <button class="still" type="button" data-case="onmodel" aria-label="Open the On-model case study">
-        <img src="media/jeans-model.webp" alt="Model in a white tee and dark-wash wide-leg jeans, AI on-model image built from flats" loading="lazy" decoding="async">
-        <span class="cap">On-model generation</span>
-      </button>
+    <article class="case case-wide reveal">
+      <div class="onephoto">
+        <div class="onephoto-row">
+          <figure><button type="button" data-case="onmodel" aria-label="Flat product shot. Open the On-model case study"><img src="media/chiffon-flat.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Flat product shot</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, front. Open the On-model case study"><img src="media/chiffon-front.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI on-model, front</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, back. Open the On-model case study"><img src="media/chiffon-back.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI on-model, back</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, close-up. Open the On-model case study"><img src="media/chiffon-closeup.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI on-model, close-up</figcaption></figure>
+        </div>
+      </div>
       <div class="meta">
         <p class="mline">On-model generation · E-commerce</p>
         <h3>On-model, no model call</h3>
@@ -572,6 +578,12 @@
     <span class="ba-tag ba-tagR">AI ghost-mannequin</span>
     <div class="ba-handle"></div>
     <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Reveal the on-model capture and the AI ghost-mannequin">
+  </div>
+  <div class="onephoto-row onephoto-still reveal">
+    <figure><img src="media/fringe-set-onmodel.webp" alt="The burgundy one-shoulder fringe dress on a model, full length" width="1500" height="2000" loading="lazy" decoding="async"><figcaption>On-model</figcaption></figure>
+    <figure><img src="media/fringe-set-front.webp" alt="The fringe dress as an AI ghost mannequin, front view with the long side fringe" width="1466" height="2000" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, front</figcaption></figure>
+    <figure><img src="media/fringe-set-back.webp" alt="The fringe dress as an AI ghost mannequin, back view with the zip" width="1466" height="2000" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, back</figcaption></figure>
+    <figure><img src="media/fringe-set-closeup.webp" alt="Close-up of the layered burgundy fringe at the waist and sleeve" width="900" height="1230" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, close-up</figcaption></figure>
   </div>
 </div></section>
 
@@ -1069,8 +1081,12 @@
     var cases = {
       onmodel: {
         meta: 'On-model generation · E-commerce', title: 'On-model, no model call',
-        cover: 'media/jeans-model.webp', coverAlt: 'Model in a white tee and dark-wash wide-leg jeans, AI on-model image built from flat product shots',
+        cover: 'media/chiffon-front.webp', coverAlt: 'A sheer cream one-shoulder chiffon top on a model with light-wash jeans, AI on-model image, front view',
         shots: [
+          { src: 'media/chiffon-front.webp',     alt: 'A sheer cream one-shoulder chiffon top on a model with light-wash jeans, AI on-model image, front view' },
+          { src: 'media/chiffon-back.webp',      alt: 'The same chiffon top on the model from the back, AI on-model image' },
+          { src: 'media/chiffon-closeup.webp',   alt: 'Close-up of the chiffon top on the model, showing the sheer drape at the shoulder, AI on-model image' },
+          { src: 'media/chiffon-flat.webp',      alt: 'The same chiffon top on its own, flat product shot' },
           { src: 'media/jeans-model.webp',       alt: 'The tee and jeans styled together on a model, AI on-model image, no studio day' },
           { src: 'media/suit-blazer-flat.webp',  alt: 'Burgundy double-breasted blazer, flat product shot, one of the inputs' },
           { src: 'media/suit-trousers-flat.webp', alt: 'Matching burgundy pleated trousers, flat product shot, the second input' },
