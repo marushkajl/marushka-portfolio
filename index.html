@@ -153,6 +153,19 @@
   .still:hover img { transform: scale(1.03); }
   .still .cap { position: relative; z-index: 1; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--ink); background: var(--chip); padding: 6px 10px; border-radius: 2px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .case .meta { min-width: 0; }
+  .case-wide { grid-template-columns: 1fr; gap: 26px; }
+  .case-wide .meta { max-width: 66ch; }
+  .onephoto-lead { display: flex; flex-wrap: wrap; gap: 4px 28px; justify-content: space-between; margin-bottom: 18px; line-height: 1.5; }
+  .onephoto-lead strong { font-weight: 600; color: var(--ink); }
+  .onephoto-lead span { max-width: 54ch; font-size: 1rem; }
+  .onephoto-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .onephoto-row figure { margin: 0; min-width: 0; }
+  .onephoto-row button { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow: hidden; cursor: pointer; }
+  .onephoto-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .onephoto-row img.ph { object-position: 50% 25%; }
+  .onephoto-row button:hover img { transform: scale(1.03); }
+  .onephoto-row figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+  @media (max-width: 620px) { .onephoto-row { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; } }
   .case .mline { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
   .case h3 { font-size: clamp(1.375rem, 3.2vw, 1.875rem); }
   .case .desc { color: var(--fg); margin-top: 12px; line-height: 1.55; }
@@ -216,6 +229,36 @@
   .xp .xrole span { color: var(--muted); font-size: 0.9375rem; }
   .xp .xdate { color: var(--muted); font-size: 0.8125rem; letter-spacing: .04em; white-space: nowrap; }
   @media (max-width: 680px) { .affil, .award { grid-template-columns: 1fr; } }
+
+  /* --- Course badges: continuous running strip --- */
+  .badges { position: relative; z-index: 5; margin-top: 36px; text-align: center; }
+  .badges-view { display: flex; overflow-x: auto; padding-block: 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .badges-set { display: flex; flex: none; align-items: center; gap: 36px; margin: 0; padding: 0 36px 0 0; list-style: none; }
+  .badges-set li { flex: none; }
+  .badges-set img { display: block; height: 116px; width: auto; max-width: none; }
+  .badges-set img.disc { background: #fff; border-radius: 50%; }
+  .badges-set img.tile { background: #fff; padding: 6px; border-radius: 4px; }
+  .badges-set img.hex { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .badges.run .badges-view { overflow: hidden; }
+  .badges.run .badges-set { animation: badges-run 80s linear infinite; }
+  .badges.open .badges-set, .badges.paused .badges-set { animation-play-state: paused !important; }
+  @media (hover: hover) { .badges.run .badges-view:hover .badges-set { animation-play-state: paused; } }
+  .bdg { display: block; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .25s ease, opacity .25s ease; -webkit-tap-highlight-color: transparent; }
+  .bdg:focus { outline: none; }
+  .badges.open .bdg { opacity: .35; }
+  .badges.open .bdg.on { opacity: 1; transform: scale(1.1); }
+  .badges.kb .bdg.on { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .bcard { position: absolute; left: 0; top: 0; width: min(300px, calc(100vw - 32px)); padding: 18px 20px 20px; text-align: left; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(20,17,14,.16); visibility: hidden; opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: var(--ox, 50%) 0; transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+  .bcard.up { transform: translateY(6px) scale(.97); transform-origin: var(--ox, 50%) 100%; }
+  .badges.open .bcard { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  body:has(.badges.open) .totop { opacity: 0; pointer-events: none; }
+  .bcard-org { font-size: 0.75rem; color: var(--muted); }
+  .bcard-title { margin-top: 2px; font-family: var(--font-head); font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); }
+  .bcard-about { margin-top: 8px; font-size: 0.875rem; line-height: 1.5; color: var(--fg); }
+  @keyframes badges-run { to { transform: translateX(-100%); } }
+  .badges-toggle { margin-top: 14px; font-family: inherit; font-size: 0.75rem; letter-spacing: .08em; color: var(--muted); background: none; border: 0; padding: 8px 12px; cursor: pointer; }
+  .badges-toggle:hover { color: var(--ink); }
+  @media (max-width: 620px) { .badges-set { gap: 24px; padding-right: 24px; } .badges-set img { height: 92px; } .badges.run .badges-set { animation-duration: 65s; } }
 
   /* --- Approach --- */
   .approach p.big { font-size: clamp(1.25rem, 3vw, 1.6875rem); line-height: 1.45; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; max-width: 26ch; }
@@ -327,7 +370,7 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
     .reveal { opacity: 1; transform: none; }
-    .still:hover, .still:hover img, .gcard:hover img { transform: none; }
+    .still:hover, .still:hover img, .gcard:hover img, .onephoto-row button:hover img { transform: none; }
   }
   /* --- Navigation: side-push drawer, mobile bottom bar, serif menu --- */
   #page { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
@@ -427,11 +470,16 @@
   </div>
   <div class="work">
 
-    <article class="case reveal">
-      <button class="still" type="button" data-case="hbc" aria-label="Open the Hollow-Body Compositor case study">
-        <img src="media/lace-ghost.jpg" alt="A sheer black lace midi dress extracted to a clean AI ghost-mannequin" loading="lazy" decoding="async">
-        <span class="cap">Tooling</span>
-      </button>
+    <article class="case case-wide reveal">
+      <div class="onephoto">
+        <p class="onephoto-lead"><strong>From one photo</strong><span>I photographed this dress, then used the plugin to turn that one photo into three product images.</span></p>
+        <div class="onephoto-row">
+          <figure><button type="button" data-case="hbc" aria-label="My own photograph. Open the Hollow-Body Compositor case study"><img class="ph" src="media/shirtdress-photo.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async"></button><figcaption>My own photograph</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="AI ghost mannequin. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-ghost.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI ghost mannequin</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="AI flat lay. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-flat.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI flat lay</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="AI hanging. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-hanging.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI hanging</figcaption></figure>
+        </div>
+      </div>
       <div class="meta">
         <p class="mline">Tooling · AI automation</p>
         <h3>Hollow-Body Compositor</h3>
@@ -577,6 +625,42 @@
       <p>AI &amp; digital transformation in government (with UNESCO)</p>
     </div>
   </div>
+</div>
+<div class="badges reveal" id="badges">
+  <div class="badges-view" role="region" aria-label="Course badges">
+    <ul class="badges-set">
+      <li><button class="bdg" type="button" aria-label="Claude Code 101, Claude Academy. How Claude Code works and the core workflows for using it on real projects." data-title="Claude Code 101" data-org="Claude Academy" data-about="How Claude Code works and the core workflows for using it on real projects."><img src="media/badges/claude-code-101.png" alt="" width="352" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Agents and Workflows, OpenAI Academy. Directing AI agents: setting context, outputs and boundaries, then refining reusable workflows with human oversight." data-title="Agents and Workflows" data-org="OpenAI Academy" data-about="Directing AI agents: setting context, outputs and boundaries, then refining reusable workflows with human oversight."><img src="media/badges/openai-agents-workflows.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI governance: fundamentals, ITU Academy. The basics of AI governance in five modules, from the United Nations agency for digital technologies." data-title="AI governance: fundamentals" data-org="ITU Academy" data-about="The basics of AI governance in five modules, from the United Nations agency for digital technologies."><img class="disc" src="media/badges/itu-ai-governance.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Generative AI Content Creation, IBM SkillsBuild with Adobe. Creating content with generative AI." data-title="Generative AI Content Creation" data-org="IBM SkillsBuild with Adobe" data-about="Creating content with generative AI."><img src="media/badges/ibm-adobe-genai.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI Security for Everyone, AI Security University. Using AI safely and responsibly at work, across ten assessed modules." data-title="AI Security for Everyone" data-org="AI Security University" data-about="Using AI safely and responsibly at work, across ten assessed modules."><img src="media/badges/aisec-security.png" alt="" width="224" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI Leadership, OpenAI Academy. Setting business priorities, aligning stakeholders and drafting an AI strategy that covers governance, roadmaps and adoption." data-title="AI Leadership" data-org="OpenAI Academy" data-about="Setting business priorities, aligning stakeholders and drafting an AI strategy that covers governance, roadmaps and adoption."><img src="media/badges/openai-leadership.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Claude Code in action, Claude Academy. Steering, configuring, automating and checking longer hands-off Claude Code sessions." data-title="Claude Code in action" data-org="Claude Academy" data-about="Steering, configuring, automating and checking longer hands-off Claude Code sessions."><img src="media/badges/claude-code-in-action.png" alt="" width="352" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI Skills Passport, Microsoft and EY. AI basics and current uses, responsible AI and ethics, and AI’s role in business, sustainability and careers." data-title="AI Skills Passport" data-org="Microsoft and EY" data-about="AI basics and current uses, responsible AI and ethics, and AI’s role in business, sustainability and careers."><img src="media/badges/ms-ey-skills-passport.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Evaluate AI Apps, OpenAI Academy, API. Testing AI applications: building representative test cases, investigating failures and checking that changes improve the app." data-title="Evaluate AI Apps" data-org="OpenAI Academy, API" data-about="Testing AI applications: building representative test cases, investigating failures and checking that changes improve the app."><img src="media/badges/openai-evaluate-apps.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="ISO/IEC 42001 eLearning, AIQI Consortium. The international standard for AI management systems: what it asks for and why it matters." data-title="ISO/IEC 42001 eLearning" data-org="AIQI Consortium" data-about="The international standard for AI management systems: what it asks for and why it matters."><img class="tile" src="media/badges/aiqi-iso-42001.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Fundamentals of AI, Babson College and Founderz. How AI evolved, the rise of generative AI, prompt engineering basics and responsible use." data-title="Fundamentals of AI" data-org="Babson College and Founderz" data-about="How AI evolved, the rise of generative AI, prompt engineering basics and responsible use."><img class="hex" src="media/badges/babson-fundamentals.png" alt="" width="208" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI Foundations, OpenAI Academy. Writing clear prompts, adding useful context, reviewing outputs and using AI responsibly." data-title="AI Foundations" data-org="OpenAI Academy" data-about="Writing clear prompts, adding useful context, reviewing outputs and using AI responsibly."><img src="media/badges/openai-foundations.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI Security &amp; Governance, Certified. Governing and securing AI systems, for safe and responsible adoption." data-title="AI Security &amp; Governance" data-org="Certified" data-about="Governing and securing AI systems, for safe and responsible adoption."><img src="media/badges/ai-security-governance.svg" alt="" width="135" height="142" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI capabilities and limitations, Claude Academy. Why AI gets things wrong, how to diagnose it, and how far to trust it on a given task." data-title="AI capabilities and limitations" data-org="Claude Academy" data-about="Why AI gets things wrong, how to diagnose it, and how far to trust it on a given task."><img src="media/badges/claude-capabilities.png" alt="" width="352" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI and data governance, ITU Academy. Why data underpins AI, and the principles of governing it: ownership, consent, transparency, quality and security." data-title="AI and data governance" data-org="ITU Academy" data-about="Why data underpins AI, and the principles of governing it: ownership, consent, transparency, quality and security."><img class="disc" src="media/badges/itu-ai-data-governance.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI for Educators, OpenAI Academy. Using ChatGPT in teaching." data-title="AI for Educators" data-org="OpenAI Academy" data-about="Using ChatGPT in teaching."><img src="media/badges/openai-educators.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Create Digital Content, Communicate, and Collaborate Online, Cisco Networking Academy. Making digital content, communicating online and collaborating in remote and hybrid teams." data-title="Create Digital Content, Communicate, and Collaborate Online" data-org="Cisco Networking Academy" data-about="Making digital content, communicating online and collaborating in remote and hybrid teams."><img src="media/badges/cisco-digital-content.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Applied AI Foundations, OpenAI Academy. Turning one-off prompts into repeatable workflows, with the right inputs, tools, checkpoints and human review." data-title="Applied AI Foundations" data-org="OpenAI Academy" data-about="Turning one-off prompts into repeatable workflows, with the right inputs, tools, checkpoints and human review."><img src="media/badges/openai-applied-foundations.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Intro AI &amp; GenAI, AI Security &amp; Governance. An introduction to AI and generative AI, part of the AI Security &amp; Governance course." data-title="Intro AI &amp; GenAI" data-org="AI Security &amp; Governance" data-about="An introduction to AI and generative AI, part of the AI Security &amp; Governance course."><img src="media/badges/ai-security-governance-genai.png" alt="" width="214" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Data governance basics, ITU Academy. The key elements of data governance, and how it supports inclusive AI and digital public infrastructure." data-title="Data governance basics" data-org="ITU Academy" data-about="The key elements of data governance, and how it supports inclusive AI and digital public infrastructure."><img src="media/badges/data-governance-basics.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="AI for College Students, OpenAI Academy. Using AI for study, research and career preparation." data-title="AI for College Students" data-org="OpenAI Academy" data-about="Using AI for study, research and career preparation."><img src="media/badges/openai-college-students.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+      <li><button class="bdg" type="button" aria-label="Leadership Essentials, NonprofitReady. Eight leadership principles for guiding and managing people." data-title="Leadership Essentials" data-org="NonprofitReady" data-about="Eight leadership principles for guiding and managing people."><img src="media/badges/npr-leadership.png" alt="" width="240" height="240" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </div>
+  <div class="bcard" id="bcard" aria-hidden="true">
+    <p class="bcard-org"></p>
+    <p class="bcard-title"></p>
+    <p class="bcard-about"></p>
+  </div>
+  <button class="badges-toggle" id="badges-toggle" type="button" hidden>Pause</button>
+</div>
+<div class="wrap">
   <div class="caps reveal" style="margin-top:30px;">
     <div class="grp">
       <div class="glabel">Certifications</div>
@@ -843,6 +927,77 @@
       set(range.value);
     });
 
+    /* ---- course badges: running strip (stays a plain scrollable row for reduced motion) ---- */
+    var badges = document.getElementById('badges');
+    if (badges) {
+      var bset = badges.querySelector('.badges-set'), bview = bset.parentNode, bcard = document.getElementById('bcard'), bon = null, btimer, bbtn = document.getElementById('badges-toggle');
+      var startBadges = function () {
+        Array.prototype.forEach.call(bset.querySelectorAll('img'), function (i) { i.loading = 'eager'; });
+        if (reduce) return;
+        for (var n = 0; n < 2; n++) {
+          var copy = bset.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+          Array.prototype.forEach.call(copy.querySelectorAll('.bdg'), function (i) { i.tabIndex = -1; });
+          bset.parentNode.appendChild(copy);
+        }
+        badges.classList.add('run'); bbtn.hidden = false;
+      };
+      /* hovering, tapping or focusing a badge stops the belt and opens its card */
+      var originals = Array.prototype.slice.call(bset.querySelectorAll('.bdg'));
+      originals.forEach(function (b, n) { b.tabIndex = n ? -1 : 0; });
+      var closeCard = function () { clearTimeout(btimer); if (bon) { bon.classList.remove('on'); bon = null; } badges.classList.remove('open', 'kb'); };
+      var closeSoon = function () { clearTimeout(btimer); btimer = setTimeout(closeCard, 140); };
+      var openCard = function (b) {
+        clearTimeout(btimer); if (bon === b) return;
+        if (bon) { bon.classList.remove('on'); }
+        bon = b; b.classList.add('on');
+        ['org', 'title', 'about'].forEach(function (k) { bcard.querySelector('.bcard-' + k).textContent = b.getAttribute('data-' + k); });
+        var host = badges.getBoundingClientRect(), r = b.parentNode.getBoundingClientRect(), w = bcard.offsetWidth, h = bcard.offsetHeight, mid = r.left + r.width / 2;
+        var left = Math.max(16, Math.min(mid - w / 2, document.documentElement.clientWidth - w - 16));
+        var bar = document.querySelector('.bbar'), floor = window.innerHeight - (bar ? bar.offsetHeight : 0);
+        var up = r.bottom + 18 + h > floor && r.top - 18 - h > 64;
+        bcard.classList.toggle('up', up);
+        bcard.style.left = (left - host.left) + 'px';
+        bcard.style.top = ((up ? r.top - 18 - h : r.bottom + 18) - host.top) + 'px';
+        bcard.style.setProperty('--ox', (mid - left) + 'px');
+        badges.classList.add('open');
+      };
+      /* keyboard: bring the badge to the middle of the belt, then open it */
+      var showFocused = function (b) {
+        var sets = badges.querySelectorAll('.badges-set'), n = originals.indexOf(b), mid = window.innerWidth / 2, best = b;
+        bview.scrollLeft = 0;
+        if (sets.length > 1) {
+          var li = b.parentNode, len = bset.getBoundingClientRect().width, at = li.getBoundingClientRect().left - bset.getBoundingClientRect().left + li.offsetWidth / 2 - mid;
+          var frac = (((at % len) + len) % len) / len;
+          Array.prototype.forEach.call(sets, function (u) { u.getAnimations().forEach(function (a) { a.currentTime = frac * a.effect.getTiming().duration; }); });
+          var gap = Infinity;
+          Array.prototype.forEach.call(sets, function (u) { var c = u.querySelectorAll('.bdg')[n], q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < gap) { gap = d; best = c; } });
+        } else { b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' }); }
+        openCard(best); badges.classList.add('kb');
+      };
+      bview.addEventListener('pointerover', function (e) { var b = e.target.closest('.bdg'); if (b && e.pointerType === 'mouse') { badges.classList.remove('kb'); openCard(b); } });
+      bview.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse' && e.target.closest('.bdg')) closeSoon(); });
+      bcard.addEventListener('pointerenter', function () { clearTimeout(btimer); });
+      bcard.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') closeSoon(); });
+      var lastPointer = '';
+      document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; if (bon && !e.target.closest('.bdg, .bcard')) closeCard(); });
+      bview.addEventListener('click', function (e) { var b = e.target.closest('.bdg'); if (!b || e.detail === 0 || lastPointer === 'mouse') return; if (bon === b) closeCard(); else openCard(b); });
+      bset.addEventListener('focusin', function (e) { if (e.target.matches('.bdg:focus-visible')) showFocused(e.target); });
+      bset.addEventListener('focusout', function () { if (badges.classList.contains('kb')) closeSoon(); });
+      bset.addEventListener('keydown', function (e) {
+        var n = originals.indexOf(e.target), step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n < 0 || !step) return; e.preventDefault();
+        var next = originals[(n + step + originals.length) % originals.length]; e.target.tabIndex = -1; next.tabIndex = 0; next.focus({ preventScroll: true }); showFocused(next);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bon) closeCard(); });
+      bview.addEventListener('scroll', function () { if (reduce && bon && !badges.classList.contains('kb')) closeCard(); });
+      window.addEventListener('resize', closeCard);
+      bbtn.addEventListener('click', function () { bbtn.textContent = badges.classList.toggle('paused') ? 'Play' : 'Pause'; });
+      if ('IntersectionObserver' in window) {
+        var bio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { bio.disconnect(); startBadges(); } }, { rootMargin: '800px 0px' });
+        bio.observe(badges);
+      } else { startBadges(); }
+    }
+
     /* ---- image swappers (colourway + before/after toggle) ---- */
     Array.prototype.slice.call(document.querySelectorAll('[data-swap]')).forEach(function (grp) {
       var img = grp.querySelector('[data-swap-img]');
@@ -970,10 +1125,12 @@
       },
       hbc: {
         meta: 'Tooling · AI automation', title: 'Hollow-Body Compositor',
-        cover: 'media/lace-ghost.jpg', coverAlt: 'A sheer black lace midi dress extracted to a clean AI ghost-mannequin, the lace transparency and scalloped hem kept intact',
+        cover: 'media/shirtdress-photo.jpg', coverAlt: 'My own photograph of a model in a belted light-blue shirt dress, the one photo the product images were made from',
         shots: [
-          { src: 'media/lace-onmodel.jpg',     alt: 'On-model capture, the live-model shot the pipeline starts from' },
-          { src: 'media/lace-ghost.jpg',       alt: 'The lace dress extracted to a clean AI ghost-mannequin, the sheer lace and scalloped hem kept intact' },
+          { src: 'media/shirtdress-photo.jpg',    alt: 'My own photograph of a model in a belted light-blue shirt dress, the one photo the product images were made from' },
+          { src: 'media/shirtdress-ghost.webp',   alt: 'The same dress as an AI ghost mannequin, no model' },
+          { src: 'media/shirtdress-flat.webp',    alt: 'The same dress as an AI flat lay' },
+          { src: 'media/shirtdress-hanging.webp', alt: 'The same dress as an AI hanging shot' },
           { src: 'media/sheer-onmodel.jpg',    alt: 'A second garment on a model, a sheer one-shoulder chiffon top' },
           { src: 'media/sheer-ghost.jpg',      alt: 'The same chiffon top extracted to a clean ghost-mannequin, its transparency preserved' },
           { src: 'media/fringe2-onmodel.jpg',  alt: 'A third garment on a model, a burgundy satin fringe dress' },
