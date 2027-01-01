@@ -160,8 +160,8 @@
   .onephoto-lead strong { font-weight: 600; color: var(--ink); }
   .onephoto-lead span { max-width: 54ch; font-size: 1rem; }
   .onephoto-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .onephoto-row figure { margin: 0; min-width: 0; }
-  .onephoto-row button { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow: hidden; cursor: pointer; }
+  .onephoto-row figure { position: relative; margin: 0; min-width: 0; }
+  .onephoto-row button { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow: hidden; cursor: pointer; }
   .onephoto-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .onephoto-row img.ph { object-position: 50% 25%; }
   .onephoto-row.onephoto-three { grid-template-columns: repeat(3, 1fr); }
@@ -186,8 +186,8 @@
   .ba-layer { position: absolute; inset: 0; }
   .ba-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-  .ba-tag { position: absolute; top: 14px; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--ink); background: var(--chip); padding: 5px 9px; border-radius: 2px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .ba-tagL { left: 14px; } .ba-tagR { right: 14px; }
+  .ba-tag { position: absolute; top: 8px; font-size: 0.5625rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--ink); background: var(--chip); padding: 3px 5px; border-radius: 2px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .ba-tagL { left: 8px; } .ba-tagR { right: 8px; }
   .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--bg); transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 0 1px rgba(42,39,36,.15); }
   .ba-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; transform: translate(-50%,-50%); background: var(--bg); border: 1px solid var(--line); border-radius: 50%; box-shadow: 0 4px 12px rgba(42,39,36,.18); }
   .ba-handle::before { content: ""; position: absolute; top: 50%; left: 50%; width: 16px; height: 9px; transform: translate(-50%,-50%); border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); z-index: 1; }
@@ -339,9 +339,11 @@
   .modal-body .mline { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .modal-body h2 { font-size: clamp(1.625rem, 5vw, 2.375rem); margin: 10px 0 0; }
   .modal-body .ex { font-size: 0.8125rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+  .ai-tag { position: absolute; z-index: 2; top: 8px; left: 8px; font-size: 0.5625rem; line-height: 1; letter-spacing: 0.08em; font-weight: 600; color: var(--ink); background: var(--chip); padding: 3px 5px; border-radius: 2px; pointer-events: none; }
   .cs-shots { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .cs-shots button { padding: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; width: 72px; height: 90px; cursor: pointer; background: var(--surface); }
+  .cs-shots button { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; width: 72px; height: 90px; cursor: pointer; background: var(--surface); }
   .cs-shots button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cs-shots .ai-tag { top: 3px; left: 3px; font-size: 0.5rem; letter-spacing: .04em; padding: 2px 3px; }
   .cs-shots button[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .cs-block { margin-top: 26px; }
   .cs-block h4 { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
@@ -457,9 +459,9 @@
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>Selected frames</h2></div>
   <div class="gallery reveal">
-    <div class="gcard"><img src="media/jeans-model.webp" alt="Model in a white tee and straight dark-wash jeans, AI on-model image" loading="lazy" decoding="async"></div>
-    <div class="gcard"><img src="media/denim-model.webp" alt="Model laughing in an oversized denim jacket and white tank, AI on-model image" loading="lazy" decoding="async"></div>
-    <div class="gcard"><img src="media/blazer-flat.webp" alt="Burgundy double-breasted wool blazer, flat product shot" loading="lazy" decoding="async"></div>
+    <div class="gcard"><img src="media/jeans-model.webp" alt="Model in a white tee and straight dark-wash jeans, AI on-model image" loading="lazy" decoding="async"><span class="ai-tag">AI</span></div>
+    <div class="gcard"><img src="media/denim-model.webp" alt="Model laughing in an oversized denim jacket and white tank, AI on-model image" loading="lazy" decoding="async"><span class="ai-tag">AI</span></div>
+    <div class="gcard"><img src="media/blazer-flat.webp" alt="Burgundy double-breasted wool blazer, flat product shot" loading="lazy" decoding="async"><span class="ai-tag">AI</span></div>
   </div>
 </div></section>
 
@@ -481,12 +483,12 @@
 
     <article class="case case-wide reveal">
       <div class="onephoto">
-        <p class="onephoto-lead"><strong>From one photo</strong><span>I photographed this dress, then used the plugin to turn that one photo into three product images.</span></p>
+        <p class="onephoto-lead"><strong>From one photo</strong><span>The model image was shot by me. The other three were created from it with AI, using my Photoshop plugin.</span></p>
         <div class="onephoto-row">
-          <figure><button type="button" data-case="hbc" aria-label="My own photograph. Open the Hollow-Body Compositor case study"><img class="ph" src="media/shirtdress-photo.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async"></button><figcaption>My own photograph</figcaption></figure>
-          <figure><button type="button" data-case="hbc" aria-label="AI ghost mannequin. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-ghost.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI ghost mannequin</figcaption></figure>
-          <figure><button type="button" data-case="hbc" aria-label="AI flat lay. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-flat.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI flat lay</figcaption></figure>
-          <figure><button type="button" data-case="hbc" aria-label="AI hanging. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-hanging.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI hanging</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="Model image, shot by me. Open the Hollow-Body Compositor case study"><img class="ph" src="media/shirtdress-photo.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async"></button><figcaption>Shot by me</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="AI ghost mannequin. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-ghost.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>AI ghost mannequin</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="AI flat lay. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-flat.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>AI flat lay</figcaption></figure>
+          <figure><button type="button" data-case="hbc" aria-label="AI hanging. Open the Hollow-Body Compositor case study"><img src="media/shirtdress-hanging.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>AI hanging</figcaption></figure>
         </div>
       </div>
       <div class="meta">
@@ -515,10 +517,10 @@
     <article class="case case-wide reveal">
       <div class="onephoto">
         <div class="onephoto-row">
-          <figure><button type="button" data-case="onmodel" aria-label="Flat product shot. Open the On-model case study"><img src="media/chiffon-flat.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Flat product shot</figcaption></figure>
-          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, front. Open the On-model case study"><img src="media/chiffon-front.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI on-model, front</figcaption></figure>
-          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, back. Open the On-model case study"><img src="media/chiffon-back.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI on-model, back</figcaption></figure>
-          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, close-up. Open the On-model case study"><img src="media/chiffon-closeup.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>AI on-model, close-up</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI flat product shot. Open the On-model case study"><img src="media/chiffon-flat.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>Flat product shot</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, front. Open the On-model case study"><img src="media/chiffon-front.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>AI on-model, front</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, back. Open the On-model case study"><img src="media/chiffon-back.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>AI on-model, back</figcaption></figure>
+          <figure><button type="button" data-case="onmodel" aria-label="AI on-model, close-up. Open the On-model case study"><img src="media/chiffon-closeup.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>AI on-model, close-up</figcaption></figure>
         </div>
       </div>
       <div class="meta">
@@ -533,9 +535,9 @@
     <article class="case case-wide reveal">
       <div class="onephoto">
         <div class="onephoto-row onephoto-three">
-          <figure><button type="button" data-case="colourways" aria-label="Double-sleeve tee in ivory. Open the Colourways case study"><img src="media/trio-ivory.jpg" alt="" loading="lazy" decoding="async"></button><figcaption>Ivory</figcaption></figure>
-          <figure><button type="button" data-case="colourways" aria-label="Double-sleeve tee in black. Open the Colourways case study"><img src="media/trio-black.jpg" alt="" loading="lazy" decoding="async"></button><figcaption>Black</figcaption></figure>
-          <figure><button type="button" data-case="colourways" aria-label="Double-sleeve tee in burgundy. Open the Colourways case study"><img src="media/trio-burgundy.jpg" alt="" loading="lazy" decoding="async"></button><figcaption>Burgundy</figcaption></figure>
+          <figure><button type="button" data-case="colourways" aria-label="AI image, double-sleeve tee in ivory. Open the Colourways case study"><img src="media/trio-ivory.jpg" alt="" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>Ivory</figcaption></figure>
+          <figure><button type="button" data-case="colourways" aria-label="AI image, double-sleeve tee in black. Open the Colourways case study"><img src="media/trio-black.jpg" alt="" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>Black</figcaption></figure>
+          <figure><button type="button" data-case="colourways" aria-label="AI image, double-sleeve tee in burgundy. Open the Colourways case study"><img src="media/trio-burgundy.jpg" alt="" loading="lazy" decoding="async"><span class="ai-tag">AI</span></button><figcaption>Burgundy</figcaption></figure>
         </div>
       </div>
       <div class="meta">
@@ -549,7 +551,7 @@
 
     <article class="case reveal">
       <button class="still" type="button" data-case="styling" aria-label="Open the AI styling correction case study">
-        <img src="media/beauty-black.jpg" alt="A model with a minimal makeup finish, retouched without a reshoot" loading="lazy" decoding="async">
+        <img src="media/beauty-black.jpg" alt="A model with a minimal makeup finish, retouched without a reshoot" loading="lazy" decoding="async"><span class="ai-tag">AI</span>
         <span class="cap">Retouch</span>
       </button>
       <div class="meta">
@@ -563,7 +565,7 @@
 
     <article class="case reveal">
       <button class="still" type="button" data-case="capsule" aria-label="Open the Capsule case study">
-        <img src="media/suit-model.webp" alt="Model in a full burgundy double-breasted suit, AI campaign image" loading="lazy" decoding="async">
+        <img src="media/suit-model.webp" alt="Model in a full burgundy double-breasted suit, AI campaign image" loading="lazy" decoding="async"><span class="ai-tag">AI</span>
         <span class="cap">Campaign</span>
       </button>
       <div class="meta">
@@ -580,27 +582,27 @@
 
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>On-model in, hollow-body out</h2></div>
-  <p class="scap reveal">Drag to compare the on-model capture with the AI ghost-mannequin my Photoshop plugin extracts from it, the model, background and pose stripped away, the collar and hollow body rebuilt into a clean, standalone catalogue asset.</p>
+  <p class="scap reveal">Drag to compare the on-model image with the AI ghost-mannequin my Photoshop plugin extracts from it, the model, background and pose stripped away, the collar and hollow body rebuilt into a clean, standalone catalogue asset.</p>
   <div class="ba reveal" id="ba2">
     <div class="ba-layer ba-after"><img src="media/fringe-ghost.webp" alt="The fringe dress as a clean AI ghost-mannequin, extracted from the on-model shot"></div>
-    <div class="ba-layer ba-before"><img src="media/fringe-onmodel.webp" alt="The original on-model capture of the fringe dress"></div>
-    <span class="ba-tag ba-tagL">On-model</span>
+    <div class="ba-layer ba-before"><img src="media/fringe-onmodel.webp" alt="The on-model image of the fringe dress"></div>
+    <span class="ba-tag ba-tagL">AI on-model</span>
     <span class="ba-tag ba-tagR">AI ghost-mannequin</span>
     <div class="ba-handle"></div>
-    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Reveal the on-model capture and the AI ghost-mannequin">
+    <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Reveal the on-model image and the AI ghost-mannequin">
   </div>
   <div class="onephoto-row onephoto-still reveal">
-    <figure><img src="media/fringe-set-back.webp" alt="The fringe dress as an AI ghost mannequin, back view with the zip" width="1466" height="2000" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, back</figcaption></figure>
-    <figure><img src="media/fringe-set-closeup.webp" alt="Close-up of the layered burgundy fringe at the waist and sleeve" width="900" height="1230" loading="lazy" decoding="async"><figcaption>AI ghost mannequin, close-up</figcaption></figure>
+    <figure><img src="media/fringe-set-back.webp" alt="The fringe dress as an AI ghost mannequin, back view with the zip" width="1466" height="2000" loading="lazy" decoding="async"><span class="ai-tag">AI</span><figcaption>AI ghost mannequin, back</figcaption></figure>
+    <figure><img src="media/fringe-set-closeup.webp" alt="Close-up of the layered burgundy fringe at the waist and sleeve" width="900" height="1230" loading="lazy" decoding="async"><span class="ai-tag">AI</span><figcaption>AI ghost mannequin, close-up</figcaption></figure>
   </div>
 </div></section>
 
 <section class="block"><div class="wrap">
   <div class="shead reveal"><h2>Recolour, not re-shoot</h2></div>
-  <p class="scap reveal">One photographed sample, every colourway. Tap a colour to swap it: the fabric, folds and shadows are rebuilt per colour rather than flat-tinted, while hardware and trims keep their own finish.</p>
+  <p class="scap reveal">One sample, every colourway. Tap a colour to swap it: the fabric, folds and shadows are rebuilt per colour rather than flat-tinted, while hardware and trims keep their own finish.</p>
   <div class="swap reveal" data-swap>
     <div class="swap-stage">
-      <img src="media/protea-bag-white.webp" alt="A white leather shoulder bag with a gold protea clasp" data-swap-img>
+      <img src="media/protea-bag-white.webp" alt="A white leather shoulder bag with a gold protea clasp" data-swap-img><span class="ai-tag">AI</span>
       <span class="credit">Design by Marushka Johannes.</span>
     </div>
     <div class="swap-ctrls" role="group" aria-label="Choose a colourway">
@@ -1137,7 +1139,7 @@
           { src: 'media/suit-model.webp',        alt: 'The two flats styled together on a model, AI on-model image, no studio day' },
           { src: 'media/denim-flat.webp',        alt: 'Oversized mid-blue denim jacket, flat product shot' },
           { src: 'media/denim-model.webp',       alt: 'The denim jacket on a model, AI on-model image' },
-          { src: 'media/tee-ivory.webp',         alt: 'An ivory double-sleeve tee, flat product shot, one of the inputs' },
+          { src: 'media/tee-ivory.webp',         alt: 'An ivory double-sleeve tee, AI colourway, one of the inputs' },
           { src: 'media/jeans-flat.webp',        alt: 'Straight dark-wash jeans, flat product shot, the second input' }
         ],
         tags: ['Flat-lay to on-model', 'Womenswear & menswear', 'Consistent model', 'True fit & fabric'],
@@ -1159,7 +1161,7 @@
           { src: 'media/tee-burgundy.webp', alt: 'The same t-shirt in burgundy, AI colourway' }
         ],
         tags: ['Recolour', 'Fabric rebuild', 'Trims preserved', 'No reshoot'],
-        brief: 'One photographed sample, recoloured across the full range. Fabric, folds and shadows are rebuilt for each colour so every variant reads as individually shot, while logos, hardware and trims keep their own finish. Each extra colourway comes from that one shot, with no additional sample or studio day.',
+        brief: 'One sample, recoloured across the full range. Fabric, folds and shadows are rebuilt for each colour so every variant reads as individually shot, while logos, hardware and trims keep their own finish. Each extra colourway comes from that one shot, with no additional sample or studio day.',
         role: 'AI production and retouch, colour build, fabric finishing and quality control.',
         approach: ['Started from one clean sample', 'Rebuilt the fabric per colour rather than applying a flat tint', 'Preserved logos, hardware and trims', 'Delivered a matched set ready for product pages'],
         fig: '1', lab: 'sample → every colourway, no extra reshoots',
@@ -1173,7 +1175,7 @@
           { src: 'media/fringe-model.webp', alt: 'A burgundy fringe eveningwear look on a model, AI campaign image' },
           { src: 'media/denim-model.webp', alt: 'A relaxed denim look on a model, AI campaign image' },
           { src: 'media/jeans-model.webp', alt: 'A tee-and-jeans look on a model, AI campaign image' },
-          { src: 'media/protea-bag-burgundy.webp', alt: 'A burgundy leather bag with a gold protea clasp, the accessory in the capsule' },
+          { src: 'media/protea-bag-burgundy.webp', alt: 'A burgundy leather bag with a gold protea clasp, AI colourway, the accessory in the capsule' },
           { src: 'media/suit-blazer-flat.webp', alt: 'Burgundy double-breasted blazer, flat product shot, detail from the capsule' }
         ],
         tags: ['Capsule', "Men's & women's", 'Consistent grade', 'Tailoring to accessories'],
@@ -1192,9 +1194,9 @@
           { src: 'media/shirtdress-flat.webp',    alt: 'The same dress as an AI flat lay' },
           { src: 'media/shirtdress-hanging.webp', alt: 'The same dress as an AI hanging shot' },
           { src: 'media/fringe2-onmodel.jpg',  alt: 'A second garment on a model, a burgundy satin fringe dress' },
-          { src: 'media/fringe2-ghost.jpg',    alt: 'The fringe dress extracted to a standalone product shot, every strand of fringe preserved' },
+          { src: 'media/fringe2-ghost.jpg',    alt: 'The fringe dress extracted to a standalone AI ghost mannequin, every strand of fringe preserved' },
           { src: 'media/mesh-onmodel.jpg',       alt: 'A third garment on a model, a burgundy burnout-mesh mini dress' },
-          { src: 'media/mesh-ghost.jpg',         alt: 'The burnout-mesh dress extracted to a clean ghost-mannequin, the floral devoré pattern and sheer mesh kept intact' }
+          { src: 'media/mesh-ghost.jpg',         alt: 'The burnout-mesh dress extracted to a clean AI ghost mannequin, the floral devoré pattern and sheer mesh kept intact' }
         ],
         tags: ['Photoshop UXP', 'Replicate + Gemini', 'Layered PSD', 'Batch pipeline', 'OCR brand-lock'],
         brief: 'E-commerce needs clean, standalone ghost-mannequin images, but garments are usually shot on live models. Cutting out the model, rebuilding collars and retouching the internal hollow was a post-production bottleneck, so I built a native Photoshop plugin to automate the extraction and reconstruction inside the retoucher’s workspace.',
@@ -1236,7 +1238,20 @@
 
     var modal = document.getElementById('modal'), media = document.getElementById('modal-media'), body = document.getElementById('modal-body'), closeBtn = document.getElementById('modal-close'), lastFocus = null, currentId = null;
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-    function setMedia(src, alt) { media.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '">' + (/protea-bag/.test(src) ? '<span class="credit">Design by Marushka Johannes.</span>' : ''); }
+    // every case study image is tagged AI except her own photograph and the plugin screenshot
+    var notAi = /(shirtdress-photo|ingest-panel)\./;
+    function aiTag(src) { return notAi.test(src) ? '' : '<span class="ai-tag">AI</span>'; }
+    function aiName(src, alt) { return notAi.test(src) || /\bAI\b/.test(alt) ? alt : alt + ', AI image'; }
+    // the large image is letterboxed, so sit the tag on the picture's own corner
+    function placeTag() {
+      var im = media.querySelector('img'), t = media.querySelector('.ai-tag'); if (!t || !im.naturalWidth) return;
+      var gap = Math.max(0, (1 - (im.naturalWidth / im.naturalHeight) / (4 / 3)) / 2) * 100;
+      t.style.left = 'calc(' + gap.toFixed(2) + '% + 8px)'; t.style.visibility = '';
+    }
+    function setMedia(src, alt) { media.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '">' + (/shirtdress-photo/.test(src) ? '<span class="ai-tag">Shot by me</span>' : aiTag(src)) + (/protea-bag/.test(src) ? '<span class="credit">Design by Marushka Johannes.</span>' : '');
+      var im = media.querySelector('img'), t = media.querySelector('.ai-tag');
+      if (t) { t.style.visibility = 'hidden'; if (im.complete) placeTag(); im.addEventListener('load', placeTag); }
+    }
     function render(id) {
       var c = cases[id]; if (!c) return false;
       setMedia(c.cover, c.coverAlt);
@@ -1244,8 +1259,8 @@
       var tags = (c.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
       var shots = (c.shots || []).map(function (s, idx) {
         return '<button type="button" data-shot="' + esc(s.src) + '" data-alt="' + esc(s.alt) + '"' +
-               (idx === 0 ? ' aria-current="true"' : '') + ' aria-label="Show ' + esc(s.alt) + '">' +
-               '<img src="' + esc(s.src) + '" alt="" loading="lazy"></button>';
+               (idx === 0 ? ' aria-current="true"' : '') + ' aria-label="Show ' + esc(aiName(s.src, s.alt)) + '">' +
+               '<img src="' + esc(s.src) + '" alt="" loading="lazy">' + aiTag(s.src) + '</button>';
       }).join('');
       var i = order.indexOf(id);
       var prev = i > 0 ? cases[order[i - 1]] : null, prevId = i > 0 ? order[i - 1] : '';
