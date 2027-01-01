@@ -197,6 +197,7 @@
   .swap { max-width: 440px; margin-inline: auto; }
   .swap-stage { position: relative; aspect-ratio: 3 / 4; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
   .swap-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .credit { position: absolute; left: 50%; bottom: 2.4%; transform: translateX(-50%); z-index: 2; font-size: 0.75rem; line-height: 1.2; letter-spacing: .04em; white-space: nowrap; color: #35322e; pointer-events: none; }
   .swap-ctrls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
   .swap-chip { font-family: inherit; font-size: 0.8125rem; letter-spacing: .02em; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s, background .2s, color .2s; }
   .swap-chip:hover { border-color: var(--muted); }
@@ -329,8 +330,9 @@
   .modal { position: fixed; inset: 0; z-index: 50; background: rgba(28,25,22,.55); overflow: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .modal-card { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; max-width: 760px; width: 100%; margin-inline: auto; margin-block: clamp(20px, 7vh, 72px); overflow: hidden; }
   .modal-top { position: relative; }
-  .modal-media { aspect-ratio: 4 / 3; background: var(--surface); }
+  .modal-media { position: relative; aspect-ratio: 4 / 3; background: var(--surface); }
   .modal-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  @media (max-width: 480px) { .modal-media .credit { font-size: 0.625rem; letter-spacing: .02em; bottom: 1.6%; } }
   .modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font-size: 1.125rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
   .modal-close:hover { color: var(--accent); border-color: var(--accent); }
   .modal-body { padding: clamp(22px, 4vw, 38px); }
@@ -397,6 +399,14 @@
     .totop { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   }
   @media (prefers-reduced-motion: reduce) { #page, #drawer { transition: none; } }
+  /* --- Image protection: a deterrent only, a page cannot stop the device itself capturing the screen --- */
+  img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+  html.art-off img, html.art-off .credit { visibility: hidden !important; }
+  .guard { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: #12110f; color: #f4f1ea; }
+  .guard[hidden] { display: none; }
+  .guard p { margin: 0; max-width: 34ch; }
+  .guard button { font: inherit; font-size: 0.9375rem; font-weight: 600; padding: 13px 24px; border: 1px solid #f4f1ea; background: transparent; color: inherit; cursor: pointer; }
+  @media print { img, .credit { visibility: hidden !important; } }
 </style>
 
 <script>
@@ -591,6 +601,7 @@
   <div class="swap reveal" data-swap>
     <div class="swap-stage">
       <img src="media/protea-bag-white.webp" alt="A white leather shoulder bag with a gold protea clasp" data-swap-img>
+      <span class="credit">Design by Marushka Johannes.</span>
     </div>
     <div class="swap-ctrls" role="group" aria-label="Choose a colourway">
       <button class="swap-chip" type="button" data-src="media/protea-bag-white.webp" data-alt="A white leather shoulder bag with a gold protea clasp" aria-pressed="true"><span class="sw" style="background:#ecebe7" aria-hidden="true"></span>White</button>
@@ -846,6 +857,11 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
+<div class="guard" id="guard" role="alertdialog" aria-modal="true" aria-labelledby="guard-text" hidden>
+  <p id="guard-text">This work is protected. © Marushka Johannes. Please don't copy or record it.</p>
+  <button type="button" id="guard-ok">Back to the portfolio</button>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
   <div class="modal-card">
     <div class="modal-top">
@@ -859,6 +875,33 @@
 <script>
   (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---- image protection (deterrent only) ----
+       Screenshot shortcuts black out the page until the visitor clicks back in.
+       Images hide while the window is not in use, which catches most capture tools. */
+    (function () {
+      var html = document.documentElement, guard = document.getElementById('guard'), ok = document.getElementById('guard-ok'), back = null;
+      function cover() { if (!guard.hidden) return; back = document.activeElement; guard.hidden = false; ok.focus({ preventScroll: true }); }
+      function uncover() { guard.hidden = true; if (back && back.focus) back.focus({ preventScroll: true }); }
+      function art(on) { html.classList.toggle('art-off', !on); }
+      window.addEventListener('keydown', function (e) {
+        var combo = (e.metaKey && e.shiftKey) || (e.ctrlKey && e.shiftKey && e.code === 'KeyS');
+        if (combo || e.key === 'PrintScreen') { cover(); return; }
+        if (guard.hidden) return;
+        e.stopPropagation();
+        if (e.key === 'Escape') uncover();
+        if (e.key === 'Tab') e.preventDefault();
+      }, true);
+      window.addEventListener('keyup', function (e) { if (e.key === 'PrintScreen') cover(); }, true);
+      ok.addEventListener('click', uncover);
+      window.addEventListener('blur', function () { art(false); });
+      window.addEventListener('focus', function () { art(true); });
+      window.addEventListener('pointerdown', function () { art(true); }, true);
+      document.addEventListener('visibilitychange', function () { art(!document.hidden); });
+      window.addEventListener('pageshow', function () { art(true); });
+      document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('img, .ba, .still, .swap-stage, .modal-media')) e.preventDefault(); });
+      document.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+    })();
 
     /* ---- theme toggle (light / dark) ---- */
     var root = document.documentElement, tbtn = document.getElementById('theme');
@@ -1193,7 +1236,7 @@
 
     var modal = document.getElementById('modal'), media = document.getElementById('modal-media'), body = document.getElementById('modal-body'), closeBtn = document.getElementById('modal-close'), lastFocus = null, currentId = null;
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-    function setMedia(src, alt) { media.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '">'; }
+    function setMedia(src, alt) { media.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '">' + (/protea-bag/.test(src) ? '<span class="credit">Design by Marushka Johannes.</span>' : ''); }
     function render(id) {
       var c = cases[id]; if (!c) return false;
       setMedia(c.cover, c.coverAlt);
