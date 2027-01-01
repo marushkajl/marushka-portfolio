@@ -388,6 +388,7 @@
   .drawer-foot { margin-top: auto; font-size: 0.8125rem; color: var(--muted); }
   html.nav-open #page { transform: translateX(calc(-1 * min(82vw, 320px))); }
   html.nav-open #drawer { visibility: visible; transition-delay: 0s; }
+  html.nav-open .totop { opacity: 0; pointer-events: none; }
   html.nav-open { overflow: hidden; }
   .menu-btn { display: none; }
   .bbar { display: none; }
@@ -399,6 +400,7 @@
     .bbar a:hover, .bbar a:focus-visible { color: var(--ink); }
     #page { padding-bottom: 56px; }
     .totop { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .drawer-in { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   }
   @media (prefers-reduced-motion: reduce) { #page, #drawer { transition: none; } }
   /* --- Image protection: a deterrent only, a page cannot stop the device itself capturing the screen --- */
