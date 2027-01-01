@@ -404,6 +404,10 @@
   /* --- Image protection: a deterrent only, a page cannot stop the device itself capturing the screen --- */
   img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
   html.art-off img { visibility: hidden !important; }
+  /* Text can't be selected, except the email address and the contact form fields */
+  body { -webkit-user-select: none; user-select: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+  #email, .guard-m { -webkit-user-select: all; user-select: all; }
   .guard { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: #12110f; color: #f4f1ea; }
   .guard[hidden] { display: none; }
   .guard { overflow: auto; }
@@ -911,6 +915,20 @@
       window.addEventListener('pageshow', function () { art(true); });
       document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('img, .ba, .still, .swap-stage, .modal-media')) e.preventDefault(); });
       document.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
+      /* Text: no selecting, copying or cutting, except the email address and the form fields */
+      var open = 'input, textarea, #email, .guard-m';
+      function el(n) { return n && n.nodeType === 3 ? n.parentElement : n; }
+      function allowed(n) { n = el(n); return !!(n && n.closest && n.closest(open)); }
+      function blockCopy(e) {
+        if (e.target.matches && e.target.matches('input, textarea')) return;
+        var s = window.getSelection();
+        if (s && s.rangeCount && allowed(s.getRangeAt(0).commonAncestorContainer)) return;
+        e.preventDefault();
+      }
+      document.addEventListener('selectstart', function (e) { if (!allowed(e.target)) e.preventDefault(); });
+      document.addEventListener('copy', blockCopy);
+      document.addEventListener('cut', blockCopy);
     })();
 
     /* ---- theme toggle (light / dark) ---- */
